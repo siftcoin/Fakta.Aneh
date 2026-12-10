@@ -23,12 +23,13 @@ button.mini{padding:8px;font-size:12px;margin-top:6px}
 .box-capcut{background:#1e2a0e;border:1px solid #eab308}
 .box-tiktok{background:#2a0e1e;border:1px solid #ec4899}
 .box-title{font-weight:bold;font-size:13px;margin-bottom:6px}
+.scene-item{background:rgba(255,255,255,0.06);border-radius:10px;padding:10px;margin-bottom:10px}
+.scene-text{font-size:13px;line-height:1.6;white-space:pre-wrap}
 </style>
 </head>
 <body>
 <h1>🤯 Fakta.Aneh</h1>
 <p class="sub">Generator Ide TikTok @fakta.aneh00</p>
-
 <input id="apiKey" type="password" placeholder="API Key OpenRouter (sk-or-v1-...)" oninput="localStorage.setItem('fakta_key', this.value)">
 <select id="model">
   <option value="deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash</option>
@@ -39,11 +40,21 @@ button.mini{padding:8px;font-size:12px;margin-top:6px}
 <button onclick="generate()">✨ BIKIN IDE BARU</button>
 <div id="status" class="small"></div>
 <div id="result"></div>
-
 <script>
 document.getElementById('apiKey').value = localStorage.getItem('fakta_key') || '';
-let lastData = {gambar:'', kling:'', capcut:'', tiktok:''};
-
+let lastData = {judul:'', skrip:'', scene:'', tiktok:'', gambarLines:[], klingLines:[], capcutLines:[]};
+function copyText(txt, label){
+  navigator.clipboard.writeText(txt||'').then(()=>alert('Ke-copy: '+label));
+}
+function renderPerScene(containerId, lines, prefix){
+  let html = '';
+  lines.forEach((line, i)=>{
+    if(!line.trim()) return;
+    const safe = line.replace(/'/g, "\\'");
+    html += `<div class="scene-item"><div class="scene-text">${line}</div><button class="copy mini" onclick="copyText('${safe}', '${prefix} SCENE ${i+1}')">📋 COPY ${prefix} SCENE ${i+1}</button></div>`;
+  });
+  return html;
+}
 async function generate(){
   const key = document.getElementById('apiKey').value.trim();
   const model = document.getElementById('model').value;
@@ -60,67 +71,16 @@ async function generate(){
         model: model,
         temperature: 0.7,
         messages:[{role:'user', content:`Kamu adalah penulis untuk akun TikTok FAKTA ANEH. Ikuti DEFINISI KUNCI ini, jangan ngarang sendiri.
-
 DEFINISI KUNCI FAKTA ANEH (WAJIB DIIKUTI):
 FAKTA ANEH = Informasi atau kejadian nyata yang telah terbukti kebenarannya, tetapi terasa ganjil, tidak terduga, atau di luar kebiasaan umum / di luar nalar. Sering disebut FUN FACT.
 - FAKTA = Yang nyata terjadi, terbukti benar. Bukan karangan, bukan opini, bukan hoax. Bisa dicek lewat data, sains, sejarah, atau pengalaman nyata yang banyak orang alami.
 - ANEH = Terasa ganjil, tidak terduga, di luar kebiasaan umum / di luar nalar. Bisa dalam bentuk situasi, keadaan, kelakuan, perkataan, atau bentuk apapun.
 - Polanya: "Ini nyata terjadi, tapi kok bisa? Di luar nalar!"
-
-CONTOH BENER (ikuti pola ini):
-Tema: bertemu mantan
-- Fakta nyata: Orang yang udah putus lama, pas ketemu mantan di tempat tak terduga, langsung pura-pura main HP padahal HP nya mati.
-- Aneh: Kok bisa? Padahal tiap hari main HP lancar, kok ketemu 1 orang aja jadi pura-pura sibuk? Di luar nalar.
-- Fakta nyata: Mau ngomong "Hai apa kabar" malah jadi gagap "Ha... ha... hi... eh..."
-- Aneh: Padahal ngomong sama 100 orang lancar, kok ketemu mantan 1 orang lidah kelu?
-
-CONTOH SALAH (JANGAN BIKIN KAYAK GINI):
-- "Kamu suka sama dia, jangan panik dulu" -> SALAH, ini cuma cerita galau / opini, bukan fakta terbukti.
-- "Otakmu mengeluarkan dopamin..." -> SALAH, ini teori ilmiah doang, bukan kejadian nyata di hidup yang di luar nalar.
-- "Kamu harus move on" -> SALAH, ini nasihat, bukan fakta aneh.
-
-TUGAS: Bikinin 1 ide FAKTA ANEH tentang ${tema}, 30 detik, 5 scene, bahasa Indonesia gaul, kalimat pendek.
-Karakter: manusia kartun (ada kepala, badan, tangan, kaki, ekspresif).
-
-Kasih output dengan format persis gini, pake pemisah ### :
-
-###JUDUL###
-FAKTA ANEH: [Fakta nya dalam 1 kalimat]
-
-###SKRIP###
-Skrip lengkap 30 detik untuk voiceover. Wajib mulai dengan "FAKTA ANEH:" terus sebut fakta nyata nya, terus tunjukin anehnya / di luar nalar nya, terus tutup pertanyaan mancing komen.
-
-###SCENE###
-SCENE 1 (0-5 detik):
-TEKS LAYAR: FAKTA ANEH: [Fakta nya]
-DESKRIPSI GAMBAR: manusia kartun ...
-SCENE 2 (5-11 detik):
-TEKS LAYAR: [Fakta nyata 1]
-DESKRIPSI GAMBAR: manusia kartun ...
-SCENE 3 (11-17 detik):
-TEKS LAYAR: [Anehnya / di luar nalar 1 - bisa situasi / keadaan / kelakuan / perkataan]
-DESKRIPSI GAMBAR: manusia kartun ...
-SCENE 4 (17-24 detik):
-TEKS LAYAR: [Fakta nyata 2 + anehnya]
-DESKRIPSI GAMBAR: manusia kartun ...
-SCENE 5 (24-30 detik):
-TEKS LAYAR: [Penutup + pertanyaan: Kamu pernah? Komen]
-DESKRIPSI GAMBAR: manusia kartun ...
-
-###GAMBAR###
-Buat 5 PROMPT GAMBAR, 1 per baris, bahasa Inggris, format: "2D cartoon human character, full body, expressive, dark navy blue background #0B1E3A, simple cartoon style, no text, vertical" + deskripsi scene nya.
-
-###KLING###
-Buat 5 PROMPT KLING, 1 per baris, bahasa Inggris, gerakan simpel per scene.
-
-###CAPCUT###
-Tulis TEKS LAYAR per scene yang harus diketik di CapCut, dan urutan video: Scene 1 + Scene 2 + Scene 3 + Scene 4 + Scene 5
-
-###TIKTOK###
-CAPTION: Wajib mulai dengan "FAKTA ANEH:" + fakta nya + pertanyaan mancing komen.
-HASHTAG: #faktaaneh #faktaunik #funfact #fyp ...
-
-Jangan bikin cerita galau, jangan bikin nasihat, jangan bikin teori dopamin doang. Wajib FAKTA ANEH sesuai definisi kunci.`}]
+CONTOH BENER: Tema bertemu mantan - Fakta nyata: Orang udah putus lama, pas ketemu mantan di tempat tak terduga, langsung pura-pura main HP padahal HP nya mati. Aneh: Kok bisa? Padahal tiap hari main HP lancar, kok ketemu 1 orang aja jadi pura-pura sibuk? Di luar nalar.
+CONTOH SALAH (JANGAN BIKIN): "Kamu suka sama dia, jangan panik dulu" -> cerita galau/opini. "Otakmu mengeluarkan dopamin" -> teori doang. "Kamu harus move on" -> nasihat.
+TUGAS: Bikinin 1 ide FAKTA ANEH tentang ${tema}, 30 detik, 5 scene, bahasa Indonesia gaul, kalimat pendek. Karakter: manusia kartun.
+Output format persis gini, pake pemisah ### :
+###JUDUL###\nFAKTA ANEH: [Fakta nya]\n###SKRIP###\nSkrip 30 detik, mulai "FAKTA ANEH:" sebut fakta nyata + anehnya + pertanyaan komen.\n###SCENE###\nSCENE 1... sampe SCENE 5, tiap scene ada TEKS LAYAR + DESKRIPSI GAMBAR manusia kartun.\n###GAMBAR###\n5 baris, 1 baris = 1 prompt gambar, bahasa Inggris, format: "2D cartoon human character, full body, expressive, dark navy blue background #0B1E3A, simple cartoon style, no text, vertical" + deskripsi scene. JANGAN pake nomor, JANGAN pake kata Scene. 1 baris 1 prompt.\n###KLING###\n5 baris, 1 baris = 1 prompt kling, bahasa Inggris, gerakan simpel. JANGAN pake nomor, JANGAN pake kata Scene. 1 baris 1 prompt.\n###CAPCUT###\n5 baris, 1 baris = 1 teks layar per scene, bahasa Indonesia. JANGAN pake nomor, JANGAN pake kata Scene. 1 baris 1 teks. Baris ke-6: Urutan video: Scene 1 + Scene 2 + Scene 3 + Scene 4 + Scene 5\n###TIKTOK###\nCAPTION: mulai "FAKTA ANEH:" + fakta + pertanyaan komen. HASHTAG: #faktaaneh #faktaunik #funfact #fyp\nJangan bikin cerita galau, nasihat, teori dopamin doang.`}]
       })
     });
     const data = await res.json();
@@ -131,32 +91,27 @@ Jangan bikin cerita galau, jangan bikin nasihat, jangan bikin teori dopamin doan
       if(parts.length < 2) return '';
       return parts[1].split('###')[0].trim();
     }
-    lastData.gambar = getPart('GAMBAR');
-    lastData.kling = getPart('KLING');
-    lastData.capcut = getPart('CAPCUT');
-    lastData.tiktok = getPart('TIKTOK');
     lastData.judul = getPart('JUDUL');
     lastData.skrip = getPart('SKRIP');
     lastData.scene = getPart('SCENE');
-
-    document.getElementById('status').innerText = 'Jadi! Ikutin kotak di bawah, satu-satu.';
+    lastData.tiktok = getPart('TIKTOK');
+    lastData.gambarLines = getPart('GAMBAR').split('\n').filter(l=>l.trim());
+    lastData.klingLines = getPart('KLING').split('\n').filter(l=>l.trim());
+    lastData.capcutLines = getPart('CAPCUT').split('\n').filter(l=>l.trim());
+    document.getElementById('status').innerText = 'Jadi! Baca dulu kotak atas, baru copy per Scene di bawah.';
     document.getElementById('result').innerHTML = `
-      <div class="card"><div class="label">JUDUL</div><div class="value">${lastData.judul}</div><div class="label">SKRIP 30 DETIK - BUAT VOICEOVER</div><div class="value">${lastData.skrip}</div><div class="label">SCENE</div><div class="value">${lastData.scene}</div></div>
-
-      <div class="box box-gambar"><div class="box-title">🎨 1. INI BUAT DI AI GAMBAR</div><div class="small" style="text-align:left;color:#ccc">Copy ini -> Kirim ke AI Gambar -> Save 5 gambar</div><div class="value">${lastData.gambar}</div><button class="copy mini" onclick="copyPart('gambar')">📋 COPY BUAT AI GAMBAR</button></div>
-
-      <div class="box box-kling"><div class="box-title">🎬 2. INI BUAT DI KLING AI</div><div class="small" style="text-align:left;color:#ccc">Buka Kling AI -> Upload gambar dari kotak 1 -> Paste prompt ini -> Download video</div><div class="value">${lastData.kling}</div><button class="copy mini" onclick="copyPart('kling')">📋 COPY BUAT KLING</button></div>
-
-      <div class="box box-capcut"><div class="box-title">✂️ 3. INI BUAT DI CAPCUT</div><div class="small" style="text-align:left;color:#ccc">CapCut -> Proyek Baru -> Masukin video dari Kling berurutan -> Ketik teks ini</div><div class="value">${lastData.capcut}</div><button class="copy mini" onclick="copyPart('capcut')">📋 COPY BUAT CAPCUT</button></div>
-
-      <div class="box box-tiktok"><div class="box-title">📱 4. INI BUAT DI TIKTOK</div><div class="small" style="text-align:left;color:#ccc">Buka TikTok -> Upload video dari CapCut -> Paste ini di Caption</div><div class="value">${lastData.tiktok}</div><button class="copy mini" onclick="copyPart('tiktok')">📋 COPY BUAT TIKTOK</button></div>
-
+      <div class="card">
+        <div class="label">JUDUL - BUAT JUDUL VIDEO (DIBACA)</div><div class="value">${lastData.judul}</div><button class="copy mini" onclick="copyText('${lastData.judul.replace(/'/g,"\\'")}', 'JUDUL')">📋 COPY JUDUL</button>
+        <div class="label" style="margin-top:12px">SKRIP 30 DETIK - BUAT VOICEOVER (DIBACA)</div><div class="value">${lastData.skrip}</div><button class="copy mini" onclick="copyText('${lastData.skrip.replace(/'/g,"\\'")}', 'SKRIP')">📋 COPY SKRIP VOICEOVER</button>
+        <div class="label" style="margin-top:12px">SCENE - BUAT LIAT ALUR (DIBACA)</div><div class="value">${lastData.scene}</div>
+      </div>
+      <div class="box box-gambar"><div class="box-title">🎨 1. INI BUAT DI AI GAMBAR</div><div class="small" style="text-align:left;color:#ccc">Cara pakai: COPY SCENE 1 -> Paste ke Gemini/Copilot -> Save Gambar 1. Ulangi sampe Scene 5.</div>${renderPerScene('g', lastData.gambarLines, 'GAMBAR')}</div>
+      <div class="box box-kling"><div class="box-title">🎬 2. INI BUAT DI KLING AI</div><div class="small" style="text-align:left;color:#ccc">Cara pakai: COPY SCENE 1 -> Buka Kling -> Upload Gambar 1 -> Paste -> Download Video 1. Ulangi sampe Scene 5.</div>${renderPerScene('k', lastData.klingLines, 'KLING')}</div>
+      <div class="box box-capcut"><div class="box-title">✂️ 3. INI BUAT DI CAPCUT</div><div class="small" style="text-align:left;color:#ccc">Cara pakai: COPY SCENE 1 -> Ketik di Video 1 di CapCut. Ulangi sampe Scene 5. Urutan: Scene 1 + 2 + 3 + 4 + 5</div>${renderPerScene('c', lastData.capcutLines, 'CAPCUT')}</div>
+      <div class="box box-tiktok"><div class="box-title">📱 4. INI BUAT DI TIKTOK</div><div class="small" style="text-align:left;color:#ccc">Ini satu-satunya yang copy semua, karena Caption cuma 1x paste.</div><div class="value">${lastData.tiktok}</div><button class="copy mini" onclick="copyText('${lastData.tiktok.replace(/'/g,"\\'")}', 'TIKTOK')">📋 COPY BUAT TIKTOK</button></div>
       <button class="secondary" onclick="generate()">🔄 BIKIN LAGI</button>
     `;
   }catch(e){ document.getElementById('status').innerText = 'Gagal: '+e.message; }
-}
-function copyPart(k){
-  navigator.clipboard.writeText(lastData[k]||'').then(()=>alert('Ke-copy buat '+k.toUpperCase()+'! Tinggal paste di '+k.toUpperCase()));
 }
 </script>
 </body>
