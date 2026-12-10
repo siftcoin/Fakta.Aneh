@@ -3,115 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fakta.Aneh Generator - Gaya Gegara</title>
+<title>Fakta.Aneh Generator</title>
 <style>
 body{background:#0f0f1a;color:white;font-family:Arial;padding:16px;max-width:480px;margin:auto}
 h1{text-align:center;color:#a78bfa;font-size:24px;margin-bottom:4px}
 p.sub{text-align:center;color:#aaa;font-size:13px;margin-top:0}
-.badge{text-align:center;background:#1a1a2e;border:1px solid #7c3aed;color:#a78bfa;font-size:11px;padding:6px 10px;border-radius:20px;margin:10px auto;width:fit-content}
 input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#1a1a2e;color:white;box-sizing:border-box;margin-bottom:10px}
 button{width:100%;padding:14px;border:none;border-radius:12px;background:#7c3aed;color:white;font-weight:bold;font-size:16px;cursor:pointer;margin-bottom:10px}
 button.copy{background:#222;color:#a78bfa;border:1px solid #7c3aed}
 button.secondary{background:#222;color:white;border:1px solid #333}
+button.mini{padding:8px;font-size:12px;margin-top:6px}
 .card{background:#1a1a2e;border:1px solid #333;border-radius:14px;padding:14px;margin-top:12px}
 .label{color:#a78bfa;font-size:11px;font-weight:bold;letter-spacing:1px}
 .value{font-size:14px;line-height:1.6;white-space:pre-wrap;margin:6px 0 12px}
 .small{font-size:12px;color:#888;text-align:center}
-.step{background:#7c3aed;color:white;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:10px;display:inline-block;margin-bottom:6px}
+.box{border-radius:12px;padding:12px;margin-top:12px}
+.box-gambar{background:#1e1b3a;border:1px solid #7c3aed}
+.box-kling{background:#0e2a1e;border:1px solid #22c55e}
+.box-tiktok{background:#2a0e1e;border:1px solid #ec4899}
+.box-capcut{background:#1e2a0e;border:1px solid #eab308}
+.box-title{font-weight:bold;font-size:13px;margin-bottom:6px}
 </style>
 </head>
 <body>
 <h1>🤯 Fakta.Aneh</h1>
-<p class="sub">Generator Gaya Gegara @fakta.aneh00</p>
-<div class="badge">✨ Sistem Baru: 1 Ide = 5 Scene Siap Animasi</div>
+<p class="sub">Generator Ide TikTok @fakta.aneh00</p>
 
 <input id="apiKey" type="password" placeholder="API Key OpenRouter (sk-or-v1-...)" oninput="localStorage.setItem('fakta_key', this.value)">
 <select id="model">
-  <option value="deepseek/deepseek-v4.1-flash-1017">🔥 DeepSeek V4.1 Flash - Rekomendasi</option>
-  <option value="deepseek/deepseek-v4-pro-0423">🧠 DeepSeek V4 Pro - Lebih Pinter</option>
-  <option value="openai/gpt-4o-mini">🤖 GPT-4o Mini</option>
+  <option value="deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash</option>
+  <option value="deepseek/deepseek-v4-pro-0423">DeepSeek V4 Pro</option>
+  <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
 </select>
-<input id="tema" type="text" placeholder="Tema: mantan, suka sama orang, overthinking...">
-<button onclick="generate()">✨ BIKIN IDE GAYA GEGARA</button>
+<input id="tema" type="text" placeholder="Tema">
+<button onclick="generate()">✨ BIKIN IDE BARU</button>
 <div id="status" class="small"></div>
 <div id="result"></div>
 
 <script>
 document.getElementById('apiKey').value = localStorage.getItem('fakta_key') || '';
+let lastData = {gambar:'', kling:'', capcut:'', tiktok:''};
+
 async function generate(){
   const key = document.getElementById('apiKey').value.trim();
   const model = document.getElementById('model').value;
   const tema = document.getElementById('tema').value.trim() || 'psikologi cinta';
   if(!key){ alert('Masukin API Key dulu!'); return; }
   localStorage.setItem('fakta_key', key);
-  document.getElementById('status').innerText = 'AI lagi mikir gaya Gegara... tunggu 15 detik...';
+  document.getElementById('status').innerText = 'AI lagi mikir... tunggu 15 detik...';
   document.getElementById('result').innerHTML = '';
   try{
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method:'POST',
-      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Gegara'},
+      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},
       body: JSON.stringify({
         model: model,
-        messages:[{role:'user', content:`Bikinin 1 ide video TikTok gaya Gegara tentang ${tema}. Gaya Gegara: penjelasan simpel, bahasa gaul Indonesia, flat 2D, kalimat pendek, 1 kalimat = 1 scene.
+        messages:[{role:'user', content:`Bikinin 1 ide video TikTok tentang ${tema}. Bahasa Indonesia gaul, kalimat pendek, 30 detik, 5 scene. Karakter: manusia kartun (ada kepala, badan, tangan, kaki, ekspresif), bukan kepala bulet doang.
 
-Format persis gini, jangan tambah penjelasan lain:
+Kasih output dengan format persis gini, pake pemisah ### biar gampang dipisah:
 
-JUDUL: ...
-
-HOOK (3 detik, bikin penasaran):
+###JUDUL###
 ...
 
-SKRIP LENGKAP (30 detik, untuk voiceover TTS):
-...
+###SKRIP###
+Skrip lengkap 30 detik untuk voiceover...
 
+###SCENE###
 SCENE 1 (0-5 detik):
-TEKS DI LAYAR: ...
-GAMBAR: [deskripsi gambar flat 2D simpel, background biru gelap #0B1E3A, karakter kepala bulet, tanpa teks, gaya Gegara]
-PROMPT KLING: [prompt Inggris, gerakan simpel, contoh: head tilts, blinks]
-
+TEKS LAYAR: ...
+DESKRIPSI GAMBAR: manusia kartun ...
 SCENE 2 (5-11 detik):
-TEKS DI LAYAR: ...
-GAMBAR: [...]
-PROMPT KLING: [...]
-
+TEKS LAYAR: ...
+DESKRIPSI GAMBAR: manusia kartun ...
 SCENE 3 (11-17 detik):
-TEKS DI LAYAR: ...
-GAMBAR: [...]
-PROMPT KLING: [...]
-
+TEKS LAYAR: ...
+DESKRIPSI GAMBAR: manusia kartun ...
 SCENE 4 (17-24 detik):
-TEKS DI LAYAR: ...
-GAMBAR: [...]
-PROMPT KLING: [...]
+TEKS LAYAR: ...
+DESKRIPSI GAMBAR: manusia kartun ...
+SCENE 5 (24-30 detik):
+TEKS LAYAR: ...
+DESKRIPSI GAMBAR: manusia kartun ...
 
-SCENE 5 - PENUTUP (24-30 detik):
-TEKS DI LAYAR: ...
-GAMBAR: [...]
-PROMPT KLING: [...]
+###GAMBAR###
+Buat 5 PROMPT GAMBAR, 1 per baris, bahasa Inggris, format: "2D cartoon human character, full body, expressive, dark navy blue background #0B1E3A, simple cartoon style, no text, vertical" + deskripsi scene nya.
 
-CAPTION TIKTOK:
-...
+###KLING###
+Buat 5 PROMPT KLING, 1 per baris, bahasa Inggris, gerakan simpel per scene, contoh: "character blinks, head tilts, heart floats"
 
-HASHTAG:
-...`}]
+###CAPCUT###
+Tulis TEKS LAYAR per scene yang harus diketik di CapCut, dan urutan video: Scene 1 + Scene 2 + Scene 3 + Scene 4 + Scene 5
+
+###TIKTOK###
+CAPTION: ...
+HASHTAG: ...
+
+Jangan kasih penjelasan lain.`}]
       })
     });
     const data = await res.json();
     if(data.error){ document.getElementById('status').innerText = 'Error: '+data.error.message; return; }
     const text = data.choices[0].message.content;
-    document.getElementById('status').innerText = 'Jadi! Ikutin Step 1-5 di bawah.';
+    // Pisah per bagian
+    function getPart(name){
+      const parts = text.split('###'+name+'###');
+      if(parts.length < 2) return '';
+      let v = parts[1].split('###')[0].trim();
+      return v;
+    }
+    lastData.gambar = getPart('GAMBAR');
+    lastData.kling = getPart('KLING');
+    lastData.capcut = getPart('CAPCUT');
+    lastData.tiktok = getPart('TIKTOK');
+    lastData.judul = getPart('JUDUL');
+    lastData.skrip = getPart('SKRIP');
+    lastData.scene = getPart('SCENE');
+
+    document.getElementById('status').innerText = 'Jadi! Tinggal ikutin kotak di bawah, satu-satu.';
     document.getElementById('result').innerHTML = `
-      <div class="card"><div class="label">HASIL GAYA GEGARA</div><div class="value" id="hasilText">${text}</div>
-      <button class="copy" onclick="copyText()">📋 COPY SEMUA</button>
-      <button class="secondary" onclick="generate()">🔄 BIKIN LAGI</button></div>
-      <div class="card"><div class="step">STEP 1 - GAMBAR</div><div class="value">Copy GAMBAR per Scene -> Kirim ke AI Gambar (ke gue) -> Save 5 gambar</div>
-      <div class="step">STEP 2 - GERAKIN</div><div class="value">Buka Kling AI -> Upload 1 gambar -> Paste PROMPT KLING nya -> Download video 5 detik. Ulangi buat 5 scene.</div>
-      <div class="step">STEP 3 - CAPCUT</div><div class="value">CapCut > Proyek Baru > Masukin 5 video dari Kling berurutan -> Tambah TEKS DI LAYAR per scene -> Tambah Suara AI (TTS)</div>
-      <div class="step">STEP 4 - TIKTOK</div><div class="value">Export CapCut -> Buka TikTok -> Paste CAPTION + HASHTAG -> Posting</div></div>
+      <div class="card"><div class="label">JUDUL</div><div class="value">${lastData.judul}</div><div class="label">SKRIP 30 DETIK - BUAT VOICEOVER</div><div class="value">${lastData.skrip}</div><div class="label">SCENE</div><div class="value">${lastData.scene}</div></div>
+
+      <div class="box box-gambar"><div class="box-title">🎨 1. INI BUAT DI AI GAMBAR</div><div class="small" style="text-align:left;color:#ccc">Copy ini -> Kirim ke AI Gambar (Meta AI / ke gue) -> Save 5 gambar</div><div class="value">${lastData.gambar}</div><button class="copy mini" onclick="copyPart('gambar')">📋 COPY BUAT AI GAMBAR</button></div>
+
+      <div class="box box-kling"><div class="box-title">🎬 2. INI BUAT DI KLING AI</div><div class="small" style="text-align:left;color:#ccc">Buka Kling AI -> Upload gambar dari kotak 1 -> Paste prompt ini -> Download video</div><div class="value">${lastData.kling}</div><button class="copy mini" onclick="copyPart('kling')">📋 COPY BUAT KLING</button></div>
+
+      <div class="box box-capcut"><div class="box-title">✂️ 3. INI BUAT DI CAPCUT</div><div class="small" style="text-align:left;color:#ccc">CapCut -> Proyek Baru -> Masukin video dari Kling berurutan -> Ketik teks ini</div><div class="value">${lastData.capcut}</div><button class="copy mini" onclick="copyPart('capcut')">📋 COPY BUAT CAPCUT</button></div>
+
+      <div class="box box-tiktok"><div class="box-title">📱 4. INI BUAT DI TIKTOK</div><div class="small" style="text-align:left;color:#ccc">Buka TikTok -> Upload video dari CapCut -> Paste ini di Caption</div><div class="value">${lastData.tiktok}</div><button class="copy mini" onclick="copyPart('tiktok')">📋 COPY BUAT TIKTOK</button></div>
+
+      <button class="secondary" onclick="generate()">🔄 BIKIN LAGI</button>
     `;
   }catch(e){ document.getElementById('status').innerText = 'Gagal: '+e.message; }
 }
-function copyText(){ const t=document.getElementById('hasilText').innerText; navigator.clipboard.writeText(t).then(()=>alert('Ke-copy! Paste ke Catatan dulu.')); }
+function copyPart(k){
+  navigator.clipboard.writeText(lastData[k]||'').then(()=>alert('Ke-copy buat '+k.toUpperCase()+'! Tinggal paste di '+k.toUpperCase()));
+}
 </script>
 </body>
 </html>
