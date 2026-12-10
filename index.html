@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fakta.Aneh Generator</title>
+<title>Fakta.Aneh Generator - Gaya Gegara</title>
 <style>
 body{background:#0f0f1a;color:white;font-family:Arial;padding:16px;max-width:480px;margin:auto}
 h1{text-align:center;color:#a78bfa;font-size:24px;margin-bottom:4px}
@@ -15,76 +15,103 @@ button.copy{background:#222;color:#a78bfa;border:1px solid #7c3aed}
 button.secondary{background:#222;color:white;border:1px solid #333}
 .card{background:#1a1a2e;border:1px solid #333;border-radius:14px;padding:14px;margin-top:12px}
 .label{color:#a78bfa;font-size:11px;font-weight:bold;letter-spacing:1px}
-.value{font-size:15px;line-height:1.6;white-space:pre-wrap;margin:6px 0 12px}
+.value{font-size:14px;line-height:1.6;white-space:pre-wrap;margin:6px 0 12px}
 .small{font-size:12px;color:#888;text-align:center}
+.step{background:#7c3aed;color:white;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:10px;display:inline-block;margin-bottom:6px}
 </style>
 </head>
 <body>
 <h1>🤯 Fakta.Aneh</h1>
-<p class="sub">Generator Ide TikTok @fakta.aneh00</p>
-<div class="badge">✨ AI: DeepSeek V4.1 Flash - Paling Update Des 2026</div>
+<p class="sub">Generator Gaya Gegara @fakta.aneh00</p>
+<div class="badge">✨ Sistem Baru: 1 Ide = 5 Scene Siap Animasi</div>
 
-<input id="apiKey" type="password" placeholder="Tempel API Key OpenRouter lu (sk-or-v1-...)" oninput="localStorage.setItem('fakta_key', this.value)">
-
+<input id="apiKey" type="password" placeholder="API Key OpenRouter (sk-or-v1-...)" oninput="localStorage.setItem('fakta_key', this.value)">
 <select id="model">
-  <option value="deepseek/deepseek-v4.1-flash-1017">🔥 DeepSeek V4.1 Flash - Murah & Cepat (Rekomendasi)</option>
-  <option value="deepseek/deepseek-v4-pro-0423">🧠 DeepSeek V4 Pro - Lebih Pinter, Agak Mahal</option>
-  <option value="openai/gpt-4o-mini">🤖 GPT-4o Mini - Paling Aman</option>
-  <option value="deepseek/deepseek-v4-flash-latest">⚡ DeepSeek Flash Latest - Auto Update</option>
+  <option value="deepseek/deepseek-v4.1-flash-1017">🔥 DeepSeek V4.1 Flash - Rekomendasi</option>
+  <option value="deepseek/deepseek-v4-pro-0423">🧠 DeepSeek V4 Pro - Lebih Pinter</option>
+  <option value="openai/gpt-4o-mini">🤖 GPT-4o Mini</option>
 </select>
-
-<input id="tema" type="text" placeholder="Tema: mantan, overthinking, temen toxic, psikologi gelap...">
-<button onclick="generate()">✨ BIKIN IDE BARU</button>
+<input id="tema" type="text" placeholder="Tema: mantan, suka sama orang, overthinking...">
+<button onclick="generate()">✨ BIKIN IDE GAYA GEGARA</button>
 <div id="status" class="small"></div>
 <div id="result"></div>
 
 <script>
 document.getElementById('apiKey').value = localStorage.getItem('fakta_key') || '';
-
 async function generate(){
   const key = document.getElementById('apiKey').value.trim();
   const model = document.getElementById('model').value;
-  const tema = document.getElementById('tema').value.trim() || 'cinta, mantan, overthinking, pertemanan toxic';
-  if(!key){ alert('Masukin API Key OpenRouter lu dulu!'); return; }
+  const tema = document.getElementById('tema').value.trim() || 'psikologi cinta';
+  if(!key){ alert('Masukin API Key dulu!'); return; }
   localStorage.setItem('fakta_key', key);
-  document.getElementById('status').innerText = 'AI lagi mikir... tunggu 10 detik...';
+  document.getElementById('status').innerText = 'AI lagi mikir gaya Gegara... tunggu 15 detik...';
   document.getElementById('result').innerHTML = '';
   try{
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method:'POST',
-      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},
+      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Gegara'},
       body: JSON.stringify({
         model: model,
-        messages:[{role:'user', content:`Bikinin 1 ide video TikTok faceless tema Fakta Aneh / Psikologi Gelap tentang ${tema}. Formatnya persis gini:
+        messages:[{role:'user', content:`Bikinin 1 ide video TikTok gaya Gegara tentang ${tema}. Gaya Gegara: penjelasan simpel, bahasa gaul Indonesia, flat 2D, kalimat pendek, 1 kalimat = 1 scene.
+
+Format persis gini, jangan tambah penjelasan lain:
+
 JUDUL: ...
-HOOK 3 DETIK: ...
-SKRIP 30 DETIK: (gaya bisik-bisik, bahasa Indonesia gaul, kalimat pendek, bikin penonton merinding / relate)
-CAPTION: (yang mancing komen, ada pertanyaan di akhir)
-HASHTAG: ...
-PROMPT GAMBAR KARTUN: (deskripsi gambar kartun 2D gelap, hoodie ungu, buat di CapCut, bahasa Inggris)
-Jangan kasih penjelasan lain.`}]
+
+HOOK (3 detik, bikin penasaran):
+...
+
+SKRIP LENGKAP (30 detik, untuk voiceover TTS):
+...
+
+SCENE 1 (0-5 detik):
+TEKS DI LAYAR: ...
+GAMBAR: [deskripsi gambar flat 2D simpel, background biru gelap #0B1E3A, karakter kepala bulet, tanpa teks, gaya Gegara]
+PROMPT KLING: [prompt Inggris, gerakan simpel, contoh: head tilts, blinks]
+
+SCENE 2 (5-11 detik):
+TEKS DI LAYAR: ...
+GAMBAR: [...]
+PROMPT KLING: [...]
+
+SCENE 3 (11-17 detik):
+TEKS DI LAYAR: ...
+GAMBAR: [...]
+PROMPT KLING: [...]
+
+SCENE 4 (17-24 detik):
+TEKS DI LAYAR: ...
+GAMBAR: [...]
+PROMPT KLING: [...]
+
+SCENE 5 - PENUTUP (24-30 detik):
+TEKS DI LAYAR: ...
+GAMBAR: [...]
+PROMPT KLING: [...]
+
+CAPTION TIKTOK:
+...
+
+HASHTAG:
+...`}]
       })
     });
     const data = await res.json();
-    if(data.error){ document.getElementById('status').innerText = 'Error dari OpenRouter: '+data.error.message; return; }
-    if(!data.choices){ document.getElementById('status').innerText = 'Error: Respon aneh dari server. Coba ganti model di atas.'; return; }
+    if(data.error){ document.getElementById('status').innerText = 'Error: '+data.error.message; return; }
     const text = data.choices[0].message.content;
-    document.getElementById('status').innerText = 'Jadi! Tinggal copy ke CapCut.';
+    document.getElementById('status').innerText = 'Jadi! Ikutin Step 1-5 di bawah.';
     document.getElementById('result').innerHTML = `
-      <div class="card">
-        <div class="label">HASILNYA - MODEL: ${model}</div>
-        <div class="value" id="hasilText">${text}</div>
-        <button class="copy" onclick="copyText()">📋 COPY SEMUA</button>
-        <button class="secondary" onclick="generate()">🔄 BIKIN LAGI</button>
-      </div>
-      <p class="small">Habis ini: Copy Prompt Gambar -> Bikin gambar di AI -> Tempel di CapCut -> Posting ke @fakta.aneh00</p>
+      <div class="card"><div class="label">HASIL GAYA GEGARA</div><div class="value" id="hasilText">${text}</div>
+      <button class="copy" onclick="copyText()">📋 COPY SEMUA</button>
+      <button class="secondary" onclick="generate()">🔄 BIKIN LAGI</button></div>
+      <div class="card"><div class="step">STEP 1 - GAMBAR</div><div class="value">Copy GAMBAR per Scene -> Kirim ke AI Gambar (ke gue) -> Save 5 gambar</div>
+      <div class="step">STEP 2 - GERAKIN</div><div class="value">Buka Kling AI -> Upload 1 gambar -> Paste PROMPT KLING nya -> Download video 5 detik. Ulangi buat 5 scene.</div>
+      <div class="step">STEP 3 - CAPCUT</div><div class="value">CapCut > Proyek Baru > Masukin 5 video dari Kling berurutan -> Tambah TEKS DI LAYAR per scene -> Tambah Suara AI (TTS)</div>
+      <div class="step">STEP 4 - TIKTOK</div><div class="value">Export CapCut -> Buka TikTok -> Paste CAPTION + HASHTAG -> Posting</div></div>
     `;
-  }catch(e){ document.getElementById('status').innerText = 'Gagal, cek internet / API Key lu. Error: '+e.message; }
+  }catch(e){ document.getElementById('status').innerText = 'Gagal: '+e.message; }
 }
-function copyText(){
-  const t = document.getElementById('hasilText').innerText;
-  navigator.clipboard.writeText(t).then(()=>alert('Udah ke-copy! Tinggal paste ke CapCut.'));
-}
+function copyText(){ const t=document.getElementById('hasilText').innerText; navigator.clipboard.writeText(t).then(()=>alert('Ke-copy! Paste ke Catatan dulu.')); }
 </script>
 </body>
 </html>
