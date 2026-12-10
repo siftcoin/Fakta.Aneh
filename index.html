@@ -20,8 +20,8 @@ button.mini{padding:8px;font-size:12px;margin-top:6px}
 .box{border-radius:12px;padding:12px;margin-top:12px}
 .box-gambar{background:#1e1b3a;border:1px solid #7c3aed}
 .box-kling{background:#0e2a1e;border:1px solid #22c55e}
-.box-tiktok{background:#2a0e1e;border:1px solid #ec4899}
 .box-capcut{background:#1e2a0e;border:1px solid #eab308}
+.box-tiktok{background:#2a0e1e;border:1px solid #ec4899}
 .box-title{font-weight:bold;font-size:13px;margin-bottom:6px}
 </style>
 </head>
@@ -47,7 +47,7 @@ let lastData = {gambar:'', kling:'', capcut:'', tiktok:''};
 async function generate(){
   const key = document.getElementById('apiKey').value.trim();
   const model = document.getElementById('model').value;
-  const tema = document.getElementById('tema').value.trim() || 'psikologi cinta';
+  const tema = document.getElementById('tema').value.trim() || 'bertemu mantan';
   if(!key){ alert('Masukin API Key dulu!'); return; }
   localStorage.setItem('fakta_key', key);
   document.getElementById('status').innerText = 'AI lagi mikir... tunggu 15 detik...';
@@ -58,58 +58,78 @@ async function generate(){
       headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},
       body: JSON.stringify({
         model: model,
-        messages:[{role:'user', content:`Bikinin 1 ide video TikTok tentang ${tema}. Bahasa Indonesia gaul, kalimat pendek, 30 detik, 5 scene. Karakter: manusia kartun (ada kepala, badan, tangan, kaki, ekspresif), bukan kepala bulet doang.
+        temperature: 0.7,
+        messages:[{role:'user', content:`Kamu adalah penulis untuk akun TikTok FAKTA ANEH. Ikuti DEFINISI KUNCI ini, jangan ngarang sendiri.
 
-Kasih output dengan format persis gini, pake pemisah ### biar gampang dipisah:
+DEFINISI KUNCI FAKTA ANEH (WAJIB DIIKUTI):
+FAKTA ANEH = Informasi atau kejadian nyata yang telah terbukti kebenarannya, tetapi terasa ganjil, tidak terduga, atau di luar kebiasaan umum / di luar nalar. Sering disebut FUN FACT.
+- FAKTA = Yang nyata terjadi, terbukti benar. Bukan karangan, bukan opini, bukan hoax. Bisa dicek lewat data, sains, sejarah, atau pengalaman nyata yang banyak orang alami.
+- ANEH = Terasa ganjil, tidak terduga, di luar kebiasaan umum / di luar nalar. Bisa dalam bentuk situasi, keadaan, kelakuan, perkataan, atau bentuk apapun.
+- Polanya: "Ini nyata terjadi, tapi kok bisa? Di luar nalar!"
+
+CONTOH BENER (ikuti pola ini):
+Tema: bertemu mantan
+- Fakta nyata: Orang yang udah putus lama, pas ketemu mantan di tempat tak terduga, langsung pura-pura main HP padahal HP nya mati.
+- Aneh: Kok bisa? Padahal tiap hari main HP lancar, kok ketemu 1 orang aja jadi pura-pura sibuk? Di luar nalar.
+- Fakta nyata: Mau ngomong "Hai apa kabar" malah jadi gagap "Ha... ha... hi... eh..."
+- Aneh: Padahal ngomong sama 100 orang lancar, kok ketemu mantan 1 orang lidah kelu?
+
+CONTOH SALAH (JANGAN BIKIN KAYAK GINI):
+- "Kamu suka sama dia, jangan panik dulu" -> SALAH, ini cuma cerita galau / opini, bukan fakta terbukti.
+- "Otakmu mengeluarkan dopamin..." -> SALAH, ini teori ilmiah doang, bukan kejadian nyata di hidup yang di luar nalar.
+- "Kamu harus move on" -> SALAH, ini nasihat, bukan fakta aneh.
+
+TUGAS: Bikinin 1 ide FAKTA ANEH tentang ${tema}, 30 detik, 5 scene, bahasa Indonesia gaul, kalimat pendek.
+Karakter: manusia kartun (ada kepala, badan, tangan, kaki, ekspresif).
+
+Kasih output dengan format persis gini, pake pemisah ### :
 
 ###JUDUL###
-...
+FAKTA ANEH: [Fakta nya dalam 1 kalimat]
 
 ###SKRIP###
-Skrip lengkap 30 detik untuk voiceover...
+Skrip lengkap 30 detik untuk voiceover. Wajib mulai dengan "FAKTA ANEH:" terus sebut fakta nyata nya, terus tunjukin anehnya / di luar nalar nya, terus tutup pertanyaan mancing komen.
 
 ###SCENE###
 SCENE 1 (0-5 detik):
-TEKS LAYAR: ...
+TEKS LAYAR: FAKTA ANEH: [Fakta nya]
 DESKRIPSI GAMBAR: manusia kartun ...
 SCENE 2 (5-11 detik):
-TEKS LAYAR: ...
+TEKS LAYAR: [Fakta nyata 1]
 DESKRIPSI GAMBAR: manusia kartun ...
 SCENE 3 (11-17 detik):
-TEKS LAYAR: ...
+TEKS LAYAR: [Anehnya / di luar nalar 1 - bisa situasi / keadaan / kelakuan / perkataan]
 DESKRIPSI GAMBAR: manusia kartun ...
 SCENE 4 (17-24 detik):
-TEKS LAYAR: ...
+TEKS LAYAR: [Fakta nyata 2 + anehnya]
 DESKRIPSI GAMBAR: manusia kartun ...
 SCENE 5 (24-30 detik):
-TEKS LAYAR: ...
+TEKS LAYAR: [Penutup + pertanyaan: Kamu pernah? Komen]
 DESKRIPSI GAMBAR: manusia kartun ...
 
 ###GAMBAR###
 Buat 5 PROMPT GAMBAR, 1 per baris, bahasa Inggris, format: "2D cartoon human character, full body, expressive, dark navy blue background #0B1E3A, simple cartoon style, no text, vertical" + deskripsi scene nya.
 
 ###KLING###
-Buat 5 PROMPT KLING, 1 per baris, bahasa Inggris, gerakan simpel per scene, contoh: "character blinks, head tilts, heart floats"
+Buat 5 PROMPT KLING, 1 per baris, bahasa Inggris, gerakan simpel per scene.
 
 ###CAPCUT###
 Tulis TEKS LAYAR per scene yang harus diketik di CapCut, dan urutan video: Scene 1 + Scene 2 + Scene 3 + Scene 4 + Scene 5
 
 ###TIKTOK###
-CAPTION: ...
-HASHTAG: ...
+CAPTION: Wajib mulai dengan "FAKTA ANEH:" + fakta nya + pertanyaan mancing komen.
+HASHTAG: #faktaaneh #faktaunik #funfact #fyp ...
 
-Jangan kasih penjelasan lain.`}]
+Jangan bikin cerita galau, jangan bikin nasihat, jangan bikin teori dopamin doang. Wajib FAKTA ANEH sesuai definisi kunci.`}]
       })
     });
     const data = await res.json();
     if(data.error){ document.getElementById('status').innerText = 'Error: '+data.error.message; return; }
     const text = data.choices[0].message.content;
-    // Pisah per bagian
     function getPart(name){
       const parts = text.split('###'+name+'###');
       if(parts.length < 2) return '';
-      let v = parts[1].split('###')[0].trim();
-      return v;
+      return parts[1].split('###')[0].trim();
     }
     lastData.gambar = getPart('GAMBAR');
     lastData.kling = getPart('KLING');
@@ -119,11 +139,11 @@ Jangan kasih penjelasan lain.`}]
     lastData.skrip = getPart('SKRIP');
     lastData.scene = getPart('SCENE');
 
-    document.getElementById('status').innerText = 'Jadi! Tinggal ikutin kotak di bawah, satu-satu.';
+    document.getElementById('status').innerText = 'Jadi! Ikutin kotak di bawah, satu-satu.';
     document.getElementById('result').innerHTML = `
       <div class="card"><div class="label">JUDUL</div><div class="value">${lastData.judul}</div><div class="label">SKRIP 30 DETIK - BUAT VOICEOVER</div><div class="value">${lastData.skrip}</div><div class="label">SCENE</div><div class="value">${lastData.scene}</div></div>
 
-      <div class="box box-gambar"><div class="box-title">🎨 1. INI BUAT DI AI GAMBAR</div><div class="small" style="text-align:left;color:#ccc">Copy ini -> Kirim ke AI Gambar (Meta AI / ke gue) -> Save 5 gambar</div><div class="value">${lastData.gambar}</div><button class="copy mini" onclick="copyPart('gambar')">📋 COPY BUAT AI GAMBAR</button></div>
+      <div class="box box-gambar"><div class="box-title">🎨 1. INI BUAT DI AI GAMBAR</div><div class="small" style="text-align:left;color:#ccc">Copy ini -> Kirim ke AI Gambar -> Save 5 gambar</div><div class="value">${lastData.gambar}</div><button class="copy mini" onclick="copyPart('gambar')">📋 COPY BUAT AI GAMBAR</button></div>
 
       <div class="box box-kling"><div class="box-title">🎬 2. INI BUAT DI KLING AI</div><div class="small" style="text-align:left;color:#ccc">Buka Kling AI -> Upload gambar dari kotak 1 -> Paste prompt ini -> Download video</div><div class="value">${lastData.kling}</div><button class="copy mini" onclick="copyPart('kling')">📋 COPY BUAT KLING</button></div>
 
