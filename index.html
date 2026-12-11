@@ -3,348 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fakta.Aneh Generator</title>
+<title>Fakta.Aneh - Bikin Video TikTok</title>
 <style>
-body{background:#0f0f1a;color:white;font-family:Arial;padding:16px;max-width:480px;margin:auto}
-h1{text-align:center;color:#a78bfa;font-size:24px;margin-bottom:4px}
-p.sub{text-align:center;color:#aaa;font-size:13px;margin-top:0}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#1a1a2e;color:white;box-sizing:border-box;margin-bottom:10px}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:#7c3aed;color:white;font-weight:bold;font-size:16px;cursor:pointer;margin-bottom:10px}
-button.copy{background:#222;color:#a78bfa;border:1px solid #7c3aed}
-button.secondary{background:#222;color:white;border:1px solid #333}
-button.mini{padding:8px;font-size:12px;margin-top:6px}
-.card{background:#1a1a2e;border:1px solid #333;border-radius:14px;padding:14px;margin-top:12px}
-.label{color:#a78bfa;font-size:11px;font-weight:bold;letter-spacing:1px}
-.value{font-size:14px;line-height:1.6;white-space:pre-wrap;margin:6px 0 12px}
-.small{font-size:12px;color:#888;text-align:center}
-.box{border-radius:12px;padding:12px;margin-top:12px}
-.box-gambar{background:#1e1b3a;border:1px solid #7c3aed}
-.box-kling{background:#0e2a1e;border:1px solid #22c55e}
-.box-capcut{background:#1e2a0e;border:1px solid #eab308}
-.box-tiktok{background:#2a0e1e;border:1px solid #ec4899}
-.box-video{background:#0e1e2a;border:1px solid #38bdf8}
-.box-karakter{background:#2a1e0e;border:1px solid #f59e0b}
-.box-final{background:#1e0e2a;border:1px solid #a78bfa}
-.box-title{font-weight:bold;font-size:13px;margin-bottom:6px}
-.scene-item{background:rgba(255,255,255,0.06);border-radius:10px;padding:10px;margin-bottom:10px}
-.scene-text{font-size:13px;line-height:1.6;white-space:pre-wrap}
-textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #333;background:#0f0f1a;color:white;box-sizing:border-box;min-height:70px}
+*{box-sizing:border-box}
+body{background:#0f0f1a;color:#fff;font-family:Arial;padding:14px;max-width:480px;margin:auto}
+h1{text-align:center;color:#a78bfa;font-size:26px;margin:6px 0 2px}
+.sub{text-align:center;color:#aaa;font-size:13px;margin:0 0 16px}
+.card{background:#1a1a2e;border:1px solid #333;border-radius:16px;padding:14px;margin-bottom:12px}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{width:32px;height:32px;border-radius:50%;background:#7c3aed;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
+.step b{font-size:16px}
+.step span{font-size:12px;color:#aaa;display:block}
+.label{color:#a78bfa;font-size:11px;font-weight:bold;letter-spacing:.5px;display:block;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111126;color:#fff;font-size:14px}
+textarea{min-height:70px}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#7c3aed;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin-top:10px}
+button:disabled{opacity:.5}
+.btn-green{background:#22c55e;color:#000}
+.btn-yellow{background:#f59e0b;color:#000}
+.btn-dark{background:#222;border:1px solid #444;color:#fff}
+.btn-purple{background:#a78bfa;color:#000}
+.small{font-size:12px;color:#888;text-align:center;line-height:1.5}
+.value{font-size:14px;line-height:1.6;white-space:pre-wrap;background:#111126;border-radius:10px;padding:10px;margin-top:6px}
+.item{background:#111126;border-radius:12px;padding:10px;margin-bottom:10px}
+.item b{font-size:13px}
 img.prev{width:100%;border-radius:10px;display:none;margin-top:8px;max-height:280px;object-fit:cover}
 video{width:100%;border-radius:10px;display:none;margin-top:8px}
-a.dl{display:none;text-align:center;background:#fff;color:#000;padding:10px;border-radius:10px;margin-top:8px;font-weight:700;text-decoration:none}
-.vstatus{font-size:12px;color:#a5f3c2;margin-top:6px;min-height:16px}
+a.dl{display:none;text-align:center;background:#fff;color:#000;padding:12px;border-radius:10px;margin-top:8px;font-weight:700;text-decoration:none}
+.status{font-size:12px;color:#a5f3c2;margin-top:6px;min-height:16px;text-align:center}
+.done{color:#22c55e}
+.hide{display:none}
+details{margin-top:8px}
+details summary{font-size:12px;color:#a78bfa;cursor:pointer}
+.tag{display:inline-block;background:#2a1e4a;color:#d8b4fe;padding:4px 8px;border-radius:20px;font-size:11px;margin:2px}
 </style>
 </head>
 <body>
 <h1>🤯 Fakta.Aneh</h1>
-<p class="sub">Generator Ide TikTok @fakta.aneh00 - 1 Website Semua Jadi</p>
+<p class="sub">Bikin 1 Video TikTok cuma dari 1 tema. Ikutin urutan 1 sampai 5.</p>
+
+<!-- SETTING -->
+<div class="card">
+<div class="step"><div class="num">⚙️</div><div><b>Setting</b><span>Isi sekali aja, auto kesimpen</span></div></div>
 <input id="apiKey" type="password" placeholder="API Key OpenRouter (sk-or-v1-...)" oninput="localStorage.setItem('fakta_key', this.value)">
-<label class="label">MODEL IDE / NASKAH</label>
-<select id="model">
-  <option value="deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash</option>
-  <option value="deepseek/deepseek-v4-pro-0423">DeepSeek V4 Pro</option>
-  <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
-</select>
-<label class="label">MODE CERITA</label>
-<select id="jumlahKarakter" onchange="toggleKarakter2()">
-  <option value="1">🧍 1 Orang - Cerita Sendiri</option>
-  <option value="2">👥 2 Orang - Percakapan</option>
-  <option value="narator" selected>👨‍🍼 Narator Manusia + Subjek Bisa Apa Aja ⭐</option>
-</select>
-<label class="label">KARAKTER - MAU DIKUNCI / DIACAK AI?</label>
-<select id="modeKarakter">
-  <option value="acak" selected>🎲 ACAK TIAP IDE - AI yang pilih ⭐</option>
-  <option value="kunci">🔒 KUNCI KARAKTER INI TERUS</option>
-</select>
-<label class="label">JENIS SUBJEK - INI YANG BARU! GAK SEMUA HARUS MANUSIA</label>
-<select id="jenisSubjek">
-  <option value="auto" selected>🤖 AUTO SESUAI TEMA - Kalo ada bakteri ya bakteri, kalo ada kucing ya kucing, kalo ada tanaman ya tanaman ⭐</option>
-  <option value="manusia">👨 MANUSIA - Subjeknya Orang Dewasa / Remaja / Anak</option>
-  <option value="bakteri">🦠 BAKTERI / VIRUS LUCU - Bulat ijo, ada mata, lucu, kayak maskot</option>
-  <option value="hewan">🐱 HEWAN LUCU - Kucing / Anjing / Burung / dll, versi kartun lucu</option>
-  <option value="tumbuhan">🌱 TUMBUHAN LUCU - Tanaman / Bunga / Pohon, ada mata, lucu</option>
-  <option value="benda">🍔 BENDA / MAKANAN LUCU - HP / Burger / Mobil, versi kartun ada mata</option>
-  <option value="manusia_bakteri">👨+🦠 MANUSIA + BAKTERI - Ada orangnya + ada bakteri lucu nya di sebelahnya</option>
-</select>
-<label class="label">UMUR NARATOR</label>
-<select id="umurNarator">
-  <option value="acak" selected>🎲 ACAK - Bisa Dewasa, Kakek, Remaja, Ibu, Bapak, dll</option>
-  <option value="dewasa">👨 Dewasa 25-40 Tahun</option>
-  <option value="kakeknenek">👴 Kakek / Nenek 60-75 Tahun</option>
-  <option value="remaja">🧑‍🎓 Remaja 15-19 Tahun</option>
-  <option value="anak">🧒 Anak 7-12 Tahun</option>
-</select>
-<label class="label">UMUR SUBJEK - Kalo Subjeknya Manusia</label>
-<select id="umurSubjek">
-  <option value="acak" selected>🎲 ACAK SESUAI TEMA - Kalo tema dewasa, subjeknya dewasa ⭐</option>
-  <option value="dewasa">👨 DEWASA 25-40 Tahun</option>
-  <option value="remaja">🧑‍🎓 REMAJA 15-19 Tahun</option>
-  <option value="kakeknenek">👴 KAKEK / NENEK 60-75 Tahun</option>
-  <option value="anak">🧒 ANAK 7-12 Tahun</option>
-  <option value="bayi">👶 BAYI / TODDLER 2-4 Tahun - CUMA kalo tema nya emang bayi</option>
-</select>
-<label class="label" id="labelK1">KARAKTER 1 - Narator Manusia Yang Jelasin</label>
-<select id="karakter1">
-  <option value="auto" selected>🤖 Biar AI yang pilih</option>
-  <option value="bapak">👨‍🦲 Bapak-bapak</option>
-  <option value="ibu">👩‍🦰 Ibu-ibu</option>
-  <option value="kakek">👴 Kakek</option>
-  <option value="nenek">👵 Nenek</option>
-  <option value="dewasa_cowok">👨 Dewasa Cowok</option>
-  <option value="dewasa_cewek">👩 Dewasa Cewek</option>
-  <option value="remaja_cowok">🧑‍🎓 Remaja Cowok</option>
-  <option value="remaja_cewek">👩‍🎓 Remaja Cewek</option>
-</select>
-<div id="wrapKarakter2" style="display:block">
-<label class="label" id="labelK2">KARAKTER 2 - Subjek (Kalo mode ACAK + JENIS AUTO, ini diabaikan)</label>
-<select id="karakter2">
-  <option value="auto" selected>🤖 Biar AI yang pilih</option>
-  <option value="bayi">👶 Bayi Raka</option>
-  <option value="anak_cowok">🧒 Anak Kecil Cowok</option>
-  <option value="anak_cewek">👧 Anak Kecil Cewek</option>
-  <option value="remaja_cowok">🧑‍🎓 Remaja Cowok</option>
-  <option value="remaja_cewek">👩‍🎓 Remaja Cewek</option>
-  <option value="dewasa_cowok">👨 Dewasa Cowok</option>
-  <option value="dewasa_cewek">👩 Dewasa Cewek</option>
-  <option value="bapak">👨‍🦲 Bapak-bapak</option>
-  <option value="ibu">👩‍🦰 Ibu-ibu</option>
-  <option value="kakek">👴 Kakek</option>
-  <option value="nenek">👵 Nenek</option>
-</select>
-</div>
-<label class="label">POSE SUBJEK</label>
-<select id="poseMode">
-  <option value="auto" selected>🤖 AUTO SESUAI TEMA - Mimpi = tiduran, Berenang = di kolam, Bakteri = lagi ngolah keringat ⭐</option>
-  <option value="berdiri">🧍 Berdiri Terus</option>
-  <option value="duduk">🪑 Duduk Terus</option>
-  <option value="tiduran">🛏️ Tiduran / Tidur Terus</option>
-</select>
-<label class="label">POSISI NARATOR</label>
-<select id="posisiNarator">
-  <option value="random" selected>🎲 RANDOM Tiap Scene - Kiri, Kanan, Depan ⭐</option>
-  <option value="kiri">⬅️ Kiri Terus</option>
-  <option value="kanan">➡️ Kanan Terus</option>
-  <option value="depan">🎥 Depan</option>
-  <option value="campur">🔀 Campur Kiri-Kanan</option>
-</select>
-<label class="label">MODEL GAMBAR</label>
-<select id="imageModel">
-  <option value="google/gemini-nano-banana-3">Nano Banana 3 - Karakter Paling Konsisten ⭐</option>
-  <option value="google/gemini-nano-banana-2.1">Nano Banana 2.1 - Lebih Murah</option>
-  <option value="openai/gpt-image-2.6-sunburst">GPT Image 2.6 Sunburst - Gak Gampang Ke-block</option>
-</select>
-<label class="label">MODEL VIDEO</label>
-<select id="videoModel">
-  <option value="google/veo-3.1-lite">Veo 3.1 Lite - PALING MURAH</option>
-  <option value="minimax/hailuo-2.3">Hailuo 2.3</option>
-  <option value="kwaivgi/kling-v3.0-standard">Kling v3.0 Standard</option>
-  <option value="alibaba/wan-3.0">Wan 3.0</option>
-</select>
-<label class="label">MODEL SUARA AI</label>
-<select id="voiceModel">
-  <option value="openai/gpt-4o-mini-tts">GPT-4o Mini TTS</option>
-  <option value="elevenlabs/eleven-v3">ElevenLabs V3</option>
-</select>
-<label class="label">SUARA YANG JELASIN</label>
-<select id="voiceType">
-  <option value="alloy">Cowok Santai - Alloy</option>
-  <option value="echo">Cowok Berat - Echo</option>
-  <option value="nova">Cewek Ceria - Nova</option>
-  <option value="shimmer">Cewek Lembut - Shimmer</option>
-</select>
+<label class="label">TEMA VIDEO KAMU</label>
+<input id="tema" type="text" placeholder="Contoh: Bau badan bakteri, Kucing bisa mimpi">
 <div style="display:flex;gap:8px">
-<select id="videoRatio"><option value="9:16">Ratio 9:16 TikTok</option><option value="16:9">Ratio 16:9</option></select>
-<select id="videoSecs"><option value="5">5 detik</option><option value="6">6 detik</option><option value="8">8 detik</option></select>
+<select id="jenisSubjek">
+<option value="auto" selected>Subjek: Auto Sesuai Tema</option>
+<option value="manusia">Subjek: Manusia</option>
+<option value="bakteri">Subjek: Bakteri Lucu</option>
+<option value="hewan">Subjek: Hewan Lucu</option>
+<option value="tumbuhan">Subjek: Tumbuhan Lucu</option>
+<option value="manusia_bakteri">Subjek: Manusia + Bakteri</option>
+</select>
+<select id="umurSubjek">
+<option value="acak" selected>Umur: Auto</option>
+<option value="dewasa">Umur: Dewasa</option>
+<option value="remaja">Umur: Remaja</option>
+<option value="kakeknenek">Umur: Kakek / Nenek</option>
+<option value="anak">Umur: Anak</option>
+<option value="bayi">Umur: Bayi</option>
+</select>
 </div>
-<input id="tema" type="text" placeholder="Tema, contoh: Bau badan bakteri, Kucing bisa mimpi">
-<button onclick="generate()">✨ BIKIN IDE BARU - Subjek Bisa Bakteri / Hewan / Tanaman</button>
-<div id="status" class="small"></div>
+<details><summary>Setting Lanjutan (Klik kalo mau ubah)</summary>
+<label class="label">MODEL IDE</label>
+<select id="model"><option value="deepseek/deepseek-v4.1-flash-1017">DeepSeek Flash</option><option value="deepseek/deepseek-v4-pro-0423">DeepSeek Pro</option><option value="openai/gpt-4o-mini">GPT-4o Mini</option></select>
+<label class="label">MODEL GAMBAR</label>
+<select id="imageModel"><option value="google/gemini-nano-banana-3">Nano Banana 3</option><option value="google/gemini-nano-banana-2.1">Nano Banana 2.1</option><option value="openai/gpt-image-2.6-sunburst">GPT Image 2.6</option></select>
+<label class="label">MODEL VIDEO</label>
+<select id="videoModel"><option value="google/veo-3.1-lite">Veo 3.1 Lite</option><option value="minimax/hailuo-2.3">Hailuo 2.3</option><option value="kwaivgi/kling-v3.0-standard">Kling v3.0</option><option value="alibaba/wan-3.0">Wan 3.0</option></select>
+<label class="label">SUARA</label>
+<select id="voiceType"><option value="alloy">Cowok Santai</option><option value="echo">Cowok Berat</option><option value="nova">Cewek Ceria</option><option value="shimmer">Cewek Lembut</option></select>
+</details>
+</div>
+
+<!-- STEP 1 -->
+<div class="card">
+<div class="step"><div class="num">1</div><div><b>Bikin Ide</b><span>AI bikinin judul + skrip + karakter</span></div></div>
+<button onclick="generate()">✨ Bikin Ide Baru</button>
+<div id="status" class="status"></div>
 <div id="result"></div>
-<div id="imageSection" class="box box-gambar" style="display:none">
-<div class="box-title">🎨 BIKIN 5 GAMBAR - Cek Subjeknya Udah Bener Belum?</div>
+</div>
+
+<!-- STEP 2 -->
+<div id="imageSection" class="card hide">
+<div class="step"><div class="num">2</div><div><b>Bikin 5 Gambar</b><span>Dari ide di atas, 1 prompt = gambar + video</span></div></div>
 <div id="imageList"></div>
-<button class="secondary" onclick="generateAllImages()" style="background:#a78bfa;color:#000">🚀 BIKIN SEMUA 5 GAMBAR SEKALIGUS</button>
+<button class="btn-purple" onclick="generateAllImages()">🚀 Bikin Semua 5 Gambar Sekaligus</button>
 </div>
-<div id="videoSection" class="box box-video" style="display:none">
-<div class="box-title">🎬 BIKIN 5 VIDEO</div>
-<div id="videoList"></div>
-<button class="secondary" onclick="generateAllVideos()" style="background:#22c55e;color:#000">🚀 GENERATE SEMUA 5 VIDEO SEKALIGUS</button>
+
+<!-- STEP 3 -->
+<div id="videoSection" class="card hide">
+<div class="step"><div class="num">3</div><div><b>Bikin 5 Video</b><span>Video dibikin DARI gambar di atas, jadi dijamin sama</span></div></div>
+<div class="small" style="text-align:left">Caranya: Download Gambar 1 → Upload ke catbox.moe → Tempel link nya di Video 1 → Generate. Ulangi sampe 5.</div>
+<div id="videoList" style="margin-top:10px"></div>
+<button class="btn-green" onclick="generateAllVideos()">🚀 Generate Semua 5 Video Sekaligus</button>
 </div>
-<div class="box box-final">
-<div class="box-title">🏁 FINAL - GABUNG 5 VIDEO + SUARA + TEKS - TANPA CAPCUT</div>
+
+<!-- STEP 4 -->
+<div class="card">
+<div class="step"><div class="num">4</div><div><b>Gabung Jadi 1 Video Final</b><span>Upload 5 video + bikin suara + gabung otomatis</span></div></div>
 <div id="finalList"></div>
-<label class="label" style="margin-top:10px">SKRIP UNTUK SUARA YANG JELASIN</label>
+<label class="label">SKRIP UNTUK SUARA</label>
 <textarea id="finalSkrip">FAKTA ANEH: Bau badan itu bukan dari keringat, tapi dari bakteri yang makan keringat.</textarea>
-<button class="secondary" onclick="generateVoice()" style="background:#f59e0b;color:#000">🎙️ 1. BIKIN SUARA YANG JELASIN DULU</button>
-<div class="vstatus" id="voiceStatus"></div>
+<button class="btn-yellow" onclick="generateVoice()">🎙️ Bikin Suara Dulu</button>
+<div class="status" id="voiceStatus"></div>
 <audio id="voiceAudio" controls style="width:100%;display:none"></audio>
-<button class="secondary" onclick="gabungFinal()" style="background:#a78bfa;color:#000">🚀 2. GABUNG 5 VIDEO + SUARA + TEKS JADI 1 VIDEO FINAL</button>
-<div class="vstatus" id="finalStatus"></div>
+<button class="btn-purple" onclick="gabungFinal()">🚀 Gabung 5 Video + Suara Jadi 1 Video Final</button>
+<div class="status" id="finalStatus"></div>
 <video id="finalVideo" controls playsinline></video>
-<a id="finalDl" class="dl" download="fakta-aneh-final.mp4">⬇️ Download Video Final - Langsung Posting TikTok</a>
+<a id="finalDl" class="dl" download="fakta-aneh-final.mp4">⬇️ Download Video Final</a>
 </div>
+
+<!-- STEP 5 - TERAKHIR -->
+<div class="card" style="border:2px solid #ec4899">
+<div class="step"><div class="num" style="background:#ec4899">5</div><div><b>Posting ke TikTok</b><span>Ini langkah TERAKHIR. Copy caption, posting.</span></div></div>
+<div id="tiktokBox" class="value" style="color:#aaa">Caption bakal muncul di sini setelah kamu bikin ide di Step 1.</div>
+<button class="btn-dark" onclick="copyTiktok()">📋 Copy Caption + Hashtag Buat TikTok</button>
+<div class="small" style="margin-top:10px">Cara posting:<br>1. Download Video Final di Step 4<br>2. Buka TikTok → + → Upload video itu<br>3. Paste caption yang udah di-copy<br>4. Posting. Selesai!</div>
+</div>
+
 <script>
 document.getElementById('apiKey').value = localStorage.getItem('fakta_key') || '';
 let lastData = {judul:'', skrip:'', scene:'', tiktok:'', karakter:'', gambarLines:[], klingLines:[], capcutLines:[]};
-let lockedKarakter = ''; let lockedKarakter2 = ''; let isDuaOrang = false; let isNarator = true; let voiceBlobUrl = '';
-let posisiPerScene = [];
-function toggleKarakter2(){ const v=document.getElementById('jumlahKarakter').value; document.getElementById('wrapKarakter2').style.display = (v==='1') ? 'none' : 'block'; }
-const POSISI_LIST = [
-  'Narrator on the LEFT side of the frame, subject in the center-right, narrator pointing to subject',
-  'Narrator on the RIGHT side of the frame, subject in the center-left, narrator pointing to subject',
-  'Narrator in the FRONT, close to camera, talking to camera, subject visible behind narrator, slightly smaller',
-  'Narrator on the LEFT, slightly behind subject, peeking and talking',
-  'Narrator on the RIGHT, giving thumbs up to subject, subject in center looking at camera'
-];
-const POSISI_KIRI = 'Narrator on the LEFT side of the frame, subject in the center-right, narrator pointing to subject';
-const POSISI_KANAN = 'Narrator on the RIGHT side of the frame, subject in the center-left, narrator pointing to subject';
-const POSISI_DEPAN = 'Narrator in the FRONT, close to camera, talking to camera, subject visible behind narrator';
-function getPosisiForScene(i){
-  const mode=document.getElementById('posisiNarator').value;
-  if(mode==='kiri') return POSISI_KIRI;
-  if(mode==='kanan') return POSISI_KANAN;
-  if(mode==='depan') return POSISI_DEPAN;
-  if(mode==='campur') return (i%2===0) ? POSISI_KIRI : POSISI_KANAN;
-  return POSISI_LIST[i % POSISI_LIST.length];
+let lockedKarakter=''; let isNarator=true; let voiceBlobUrl=''; let posisiPerScene=[];
+const POSISI_LIST=[
+'Narrator on the LEFT side of the frame, subject in the center-right, narrator pointing to subject',
+'Narrator on the RIGHT side of the frame, subject in the center-left, narrator pointing to subject',
+'Narrator in the FRONT, close to camera, talking to camera, subject visible behind narrator, slightly smaller',
+'Narrator on the LEFT, slightly behind subject, peeking and talking',
+'Narrator on the RIGHT, giving thumbs up to subject, subject in center looking at camera'];
+function getPosisiForScene(i){ return POSISI_LIST[i%POSISI_LIST.length]; }
+function getPosisiLabel(i){ const p=posisiPerScene[i]||''; if(p.includes('FRONT')) return 'Narator di DEPAN'; if(p.includes('RIGHT')) return 'Narator di KANAN'; return 'Narator di KIRI'; }
+function makeVideoPromptFromImage(imagePrompt,i){
+  const motions=[
+  'Animate this exact image, keep same characters, same clothes, same bacteria, same background, do not change anything. Only add subtle motion: narrator talks and points, subject blinks and reacts, bacteria bounce happily.',
+  'Animate this exact image, keep everything identical. Only add subtle motion: narrator talks to camera, subject looks around and reacts, bacteria wiggle and jump.',
+  'Animate this exact image, keep everything identical. Camera slowly zooms in slightly. Narrator talks, subject smiles and nods, bacteria dance.',
+  'Animate this exact image, keep everything identical. Only add subtle motion: narrator peeks and talks, subject reacts with surprise, bacteria float up and down.',
+  'Animate this exact image, keep everything identical. Narrator gives thumbs up and talks, subject smiles at camera, bacteria cheer and bounce.'];
+  return imagePrompt + '. ' + motions[i%motions.length] + ' Keep same frame, same composition, same characters, no new characters, no text.';
 }
-function getPosisiLabel(i){
-  const p=posisiPerScene[i]||'';
-  if(p.includes('FRONT')) return 'Narator di DEPAN';
-  if(p.includes('RIGHT')) return 'Narator di KANAN';
-  if(p.includes('LEFT')) return 'Narator di KIRI';
-  return 'Posisi Random';
-}
-function getJenisSubjekInstr(){
+function getJenisInstr(){
   const j=document.getElementById('jenisSubjek').value;
-  if(j==='manusia') return 'JENIS SUBJEK: MANUSIA. Subjeknya HARUS manusia dewasa/remaja/anak sesuai umur. Jangan bikin hewan / bakteri.';
-  if(j==='bakteri') return 'JENIS SUBJEK: BAKTERI / VIRUS LUCU. Subjeknya HARUS 1 karakter bakteri lucu: bulat, hijau muda, ada mata besar, ada mulut senyum, ada tangan kecil, 2D cartoon cute mascot, family-friendly, TIDAK menyeramkan, TIDAK realistis menjijikkan. Bakteri ini yang jadi bintang, dia yang lagi ngolah keringat / lagi makan / lagi kentut gas bau, dll. Narator manusia yang jelasin bakteri ini.';
-  if(j==='hewan') return 'JENIS SUBJEK: HEWAN LUCU. Subjeknya HARUS hewan sesuai tema (kucing / anjing / burung / dll), versi 2D cartoon cute, ada mata besar, lucu. Bukan manusia. Narator manusia yang jelasin hewan ini.';
-  if(j==='tumbuhan') return 'JENIS SUBJEK: TUMBUHAN LUCU. Subjeknya HARUS tumbuhan (tanaman / bunga / pohon / daun), versi 2D cartoon cute, ada mata, ada senyum, lucu. Bukan manusia. Narator manusia yang jelasin tumbuhan ini.';
-  if(j==='benda') return 'JENIS SUBJEK: BENDA / MAKANAN LUCU. Subjeknya HARUS benda sesuai tema (HP / burger / mobil / dll), versi 2D cartoon cute mascot, ada mata, ada senyum. Bukan manusia. Narator manusia yang jelasin benda ini.';
-  if(j==='manusia_bakteri') return 'JENIS SUBJEK: MANUSIA + BAKTERI / HEWAN / TUMBUHAN. Di tiap scene harus ada 3 elemen: 1 Narator Manusia yang jelasin + 1 Manusia yang jadi korban / contoh + 1 Maskot Lucu (bakteri / hewan / tumbuhan sesuai tema) yang lagi beraksi. Contoh tema bau badan: Narator Tami + Raka manusia lagi cium ketek + 3 bakteri lucu ijo lagi pesta makan keringat di ketek Raka. Ini yang paling rame dan paling lucu.';
-  return `JENIS SUBJEK AUTO - BACA TEMA BAIK-BAIK:
-- Liat tema "${document.getElementById('tema').value.trim()||'Bau badan bakteri'}", apa kata kuncinya?
-- Kalo ada kata BAKTERI / VIRUS / KUMAN / MIKROBA, subjeknya HARUS BAKTERI LUCU (bulat ijo, mata besar, lucu) + boleh juga ada manusia nya di sebelahnya yang jadi contoh. JANGAN cuma 2 manusia doang, bakterinya harus keliatan.
-- Kalo ada kata KUCING / ANJING / BURUNG / HEWAN / GAJAH / dll, subjeknya HARUS HEWAN itu, versi kartun lucu, bukan manusia.
-- Kalo ada kata TANAMAN / BUNGA / POHON / DAUN / TUMBUHAN, subjeknya HARUS TUMBUHAN lucu, ada mata, bukan manusia.
-- Kalo ada kata MAKANAN / HP / MOBIL / BENDA, subjeknya HARUS benda itu versi lucu.
-- Kalo temanya murni tentang MANUSIA (misal: orang dewasa bisa bau badan, kenapa manusia ngantuk), baru subjeknya MANUSIA.
-- DILARANG bikin semua tema jadi 2 manusia doang. Kalo temanya ada makhluk lain, makhluk itu HARUS muncul di gambar sebagai karakter utama.`;
+  if(j==='manusia') return 'JENIS SUBJEK: MANUSIA.';
+  if(j==='bakteri') return 'JENIS SUBJEK: BAKTERI LUCU. Subjeknya 1 bakteri lucu: bulat, hijau muda, mata besar, senyum, tangan kecil, cute mascot, friendly, not scary.';
+  if(j==='hewan') return 'JENIS SUBJEK: HEWAN LUCU. Subjeknya hewan sesuai tema, cartoon cute, mata besar.';
+  if(j==='tumbuhan') return 'JENIS SUBJEK: TUMBUHAN LUCU. Subjeknya tumbuhan, cartoon cute, ada mata, senyum.';
+  if(j==='manusia_bakteri') return 'JENIS SUBJEK: MANUSIA + BAKTERI/HEWAN/TANAMAN. Tiap scene: 1 Narator Manusia + 1 Manusia contoh + 1 Maskot Lucu (bakteri/hewan/tanaman) yang lagi beraksi. Contoh bau badan: Narator + Raka + 3 bakteri ijo lagi pesta di ketek Raka.';
+  return `JENIS SUBJEK AUTO: Liat tema "${document.getElementById('tema').value.trim()||'Bau badan bakteri'}". Kalo ada BAKTERI/VIRUS/KUMAN, subjeknya BAKTERI LUCU + boleh ada manusianya. Kalo ada KUCING/ANJING/HEWAN, subjeknya HEWAN itu. Kalo ada TANAMAN/BUNGA/POHON, subjeknya TUMBUHAN lucu. Kalo ada MAKANAN/HP/BENDA, subjeknya benda itu. Kalo murni MANUSIA, baru manusia. DILARANG semua jadi 2 manusia doang kalo temanya ada makhluk lain.`;
 }
 function getUmurInstr(){
-  const uN=document.getElementById('umurNarator').value;
-  const uS=document.getElementById('umurSubjek').value;
-  let s='';
-  if(uN==='dewasa') s+=' NARATOR HARUS Dewasa 25-40 tahun. ';
-  if(uN==='kakeknenek') s+=' NARATOR HARUS Kakek/Nenek 60-75 tahun. ';
-  if(uN==='remaja') s+=' NARATOR HARUS Remaja 15-19 tahun. ';
-  if(uN==='anak') s+=' NARATOR HARUS Anak 7-12 tahun. ';
-  if(uN==='acak') s+=' NARATOR umurnya ACAK, pilih yang paling pas sama tema. ';
-  if(uS==='dewasa') s+=' Kalo subjeknya manusia, SUBJEK HARUS Dewasa 25-40 tahun, JANGAN BOCIL. ';
-  if(uS==='remaja') s+=' Kalo subjeknya manusia, SUBJEK HARUS Remaja 15-19 tahun. ';
-  if(uS==='kakeknenek') s+=' Kalo subjeknya manusia, SUBJEK HARUS Kakek/Nenek 60-75 tahun. ';
-  if(uS==='anak') s+=' Kalo subjeknya manusia, SUBJEK HARUS Anak 7-12 tahun, bukan toddler 4 tahun. ';
-  if(uS==='bayi') s+=' Kalo subjeknya manusia, SUBJEK HARUS Bayi/Toddler 2-4 tahun. ';
-  if(uS==='acak') s+=' Kalo subjeknya manusia, UMUR SUBJEK HARUS SESUAI TEMA. Kalo tema dewasa, subjek dewasa. JANGAN SELALU BOCIL 4 TAHUN. ';
-  return s;
+  const u=document.getElementById('umurSubjek').value;
+  if(u==='dewasa') return 'Kalo subjeknya manusia, HARUS Dewasa 25-40 tahun, JANGAN BOCIL.';
+  if(u==='remaja') return 'Kalo subjeknya manusia, HARUS Remaja 15-19 tahun.';
+  if(u==='kakeknenek') return 'Kalo subjeknya manusia, HARUS Kakek/Nenek 60-75 tahun.';
+  if(u==='anak') return 'Kalo subjeknya manusia, HARUS Anak 7-12 tahun, bukan toddler.';
+  if(u==='bayi') return 'Kalo subjeknya manusia, HARUS Bayi/Toddler 2-4 tahun.';
+  return 'Kalo subjeknya manusia, UMUR HARUS SESUAI TEMA. Kalo tema dewasa, subjek dewasa. JANGAN SELALU BOCIL 4 TAHUN.';
 }
-function getPoseInstruction(){
-  const m=document.getElementById('poseMode').value;
-  if(m==='berdiri') return 'POSE: Semua scene subjek BERDIRI.';
-  if(m==='duduk') return 'POSE: Semua scene subjek DUDUK di kursi.';
-  if(m==='tiduran') return 'POSE: Semua scene subjek TIDURAN di kasur.';
-  return `POSE SESUAI TEMA: Kalo MIMPI, subjek tiduran. Kalo BERENANG, subjek di kolam. Kalo BAKTERI, bakteri lucu nya lagi pesta makan keringat, lagi kentut gas, lagi lari-lari, lagi ketawa, di atas ketek / di ketek manusia. Kalo KUCING, kucingnya lagi tidur / lagi main / lagi mimpi. Kalo TUMBUHAN, tanamannya lagi goyang kena musik, lagi mekar. DILARANG semua berdiri tegak kayak foto KTP.`;
-}
-const KARAKTER_MAP = { anak_cowok:'Character 1 / Narrator: a little boy age 8, big round eyes, short black hair, wearing yellow t-shirt, 2D cartoon, expressive, talking', anak_cewek:'Character 1 / Narrator: a little girl age 8, big round eyes, pigtails, wearing pink dress, 2D cartoon, expressive, talking', remaja_cowok:'Character 1 / Narrator: a teenage boy age 16, messy black hair, wearing white school shirt, 2D cartoon, expressive, talking', remaja_cewek:'Character 1 / Narrator: a teenage girl age 16, long black hair, wearing white school shirt, 2D cartoon, expressive, talking', dewasa_cowok:'Character 1 / Narrator: a young adult man age 30, short black hair, beard, wearing blue t-shirt, 2D cartoon, expressive, talking and pointing', dewasa_cewek:'Character 1 / Narrator: a young adult woman age 30, long black hair, wearing green t-shirt, 2D cartoon, expressive, talking', bapak:'Character 1 / Narrator: a middle-aged man age 45, bald with side hair, big nose, bulging eyes, wearing red and white striped pajamas, 2D cartoon, expressive, talking', ibu:'Character 1 / Narrator: a middle-aged woman age 45, hair in bun, wearing orange daster dress, 2D cartoon, expressive, talking', kakek:'Character 1 / Narrator: an old grandpa age 68, white hair, glasses, mustache, wearing green polo shirt, 2D cartoon, expressive, talking', nenek:'Character 1 / Narrator: an old grandma age 68, white hair in bun, glasses, wearing purple kebaya, 2D cartoon, expressive, talking' };
-const KARAKTER2_MAP = { bayi:'Character 2 / Subject: cute cartoon toddler character, chubby cheeks, thin black hair, wearing light blue onesie, fully clothed, 2D cartoon, cute, NOT talking', anak_cowok:'Character 2 / Subject: a boy age 9, big round eyes, short black hair, wearing yellow t-shirt, 2D cartoon, expressive, NOT talking', anak_cewek:'Character 2 / Subject: a girl age 9, big round eyes, pigtails, wearing pink dress, 2D cartoon, expressive, NOT talking', remaja_cowok:'Character 2 / Subject: a teenage boy age 16, messy black hair, wearing white school shirt, 2D cartoon, expressive, NOT talking', remaja_cewek:'Character 2 / Subject: a teenage girl age 16, long black hair, wearing white school shirt, 2D cartoon, expressive, NOT talking', dewasa_cowok:'Character 2 / Subject: an adult man age 30, short black hair, beard, wearing blue t-shirt, 2D cartoon, expressive, NOT talking', dewasa_cewek:'Character 2 / Subject: an adult woman age 30, long black hair, wearing green t-shirt, 2D cartoon, expressive, NOT talking', bapak:'Character 2 / Subject: a middle-aged man age 45, bald, big nose, wearing red and white striped pajamas, 2D cartoon, expressive, NOT talking', ibu:'Character 2 / Subject: a middle-aged woman age 45, hair in bun, wearing orange daster, 2D cartoon, expressive, NOT talking', kakek:'Character 2 / Subject: an old grandpa age 68, white hair, glasses, wearing green polo, 2D cartoon, expressive, NOT talking', nenek:'Character 2 / Subject: an old grandma age 68, white hair in bun, glasses, wearing purple kebaya, 2D cartoon, expressive, NOT talking' };
-function sanitizePrompt(p){
-  return p.replace(/2-month-old baby/gi, 'cute cartoon toddler character, fully clothed')
-          .replace(/newborn baby/gi, 'cute cartoon toddler character, fully clothed')
-          .replace(/\bnewborn\b/gi, 'toddler character')
-          .replace(/\binfant\b/gi, 'toddler character')
-          .replace(/diaper/gi, 'light blue onesie');
-}
-function copyText(txt, label){ navigator.clipboard.writeText(txt||'').then(()=>alert('Ke-copy: '+label)); }
-function renderPerScene(lines, prefix){ let html=''; lines.forEach((line,i)=>{ if(!line.trim()) return; const safe=line.replace(/'/g,"\\'"); html+=`<div class="scene-item"><div class="scene-text">${line}</div><button class="copy mini" onclick="copyText('${safe}', '${prefix} SCENE ${i+1}')">📋 COPY ${prefix} SCENE ${i+1}</button></div>`; }); return html; }
+function sanitize(p){ return p.replace(/2-month-old baby/gi,'cute cartoon toddler character, fully clothed').replace(/newborn baby/gi,'cute cartoon toddler character, fully clothed').replace(/\bnewborn\b/gi,'toddler character').replace(/\binfant\b/gi,'toddler character').replace(/diaper/gi,'light blue onesie'); }
+function copyTiktok(){ const t=document.getElementById('tiktokBox').innerText; if(!t || t.includes('bakal muncul')){ alert('Bikin ide dulu di Step 1!'); return; } navigator.clipboard.writeText(t).then(()=>alert('Caption ke-copy! Tinggal paste di TikTok.')); }
 async function generate(){
-  const key=document.getElementById('apiKey').value.trim(); const model=document.getElementById('model').value; const tema=document.getElementById('tema').value.trim()||'Bau badan bakteri'; const jumlah=document.getElementById('jumlahKarakter').value; const k1=document.getElementById('karakter1').value; const k2=document.getElementById('karakter2').value; const modeKarakter=document.getElementById('modeKarakter').value;
-  if(!key){ alert('Masukin API Key dulu!'); return; } localStorage.setItem('fakta_key', key);
-  document.getElementById('status').innerText='AI lagi mikir + milih subjek (bakteri / hewan / tanaman / manusia) sesuai tema...'; document.getElementById('result').innerHTML=''; document.getElementById('imageSection').style.display='none'; document.getElementById('videoSection').style.display='none';
-  isNarator=(jumlah==='narator'); isDuaOrang=(jumlah==='2');
-  const isAcak = (modeKarakter==='acak');
-  lockedKarakter = (!isAcak && k1!=='auto') ? KARAKTER_MAP[k1] : '';
-  lockedKarakter2 = (!isAcak && jumlah!=='1' && k2!=='auto') ? KARAKTER2_MAP[k2] : '';
-  posisiPerScene = [];
-  for(let i=0;i<5;i++){ posisiPerScene.push(getPosisiForScene(i)); }
-  const poseInstr = getPoseInstruction(); const umurInstr = getUmurInstr(); const jenisInstr = getJenisSubjekInstr();
+  const key=document.getElementById('apiKey').value.trim(); const model=document.getElementById('model').value; const tema=document.getElementById('tema').value.trim()||'Bau badan bakteri';
+  if(!key){ alert('Masukin API Key dulu!'); return; } localStorage.setItem('fakta_key',key);
+  document.getElementById('status').innerText='AI lagi bikin ide... tunggu 15 detik...';
+  posisiPerScene=[]; for(let i=0;i<5;i++) posisiPerScene.push(getPosisiForScene(i));
+  const jenisInstr=getJenisInstr(); const umurInstr=getUmurInstr();
   try{
-    const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},body:JSON.stringify({model:model,temperature:0.9, messages:[{role:'user',content:`Kamu adalah penulis untuk akun TikTok FAKTA ANEH.
+    const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},body:JSON.stringify({model:model,temperature:0.9,messages:[{role:'user',content:`Kamu penulis TikTok FAKTA ANEH.
 ${jenisInstr}
 ${umurInstr}
-${poseInstr}
-ATURAN KATA AMAN: Hanya kalo subjeknya emang bayi/toddler, baru pake frasa "cute cartoon toddler character, fully clothed". Kalo subjeknya BAKTERI, pake "cute cartoon bacteria mascot, round green, big eyes, smiling, friendly, not scary". Kalo HEWAN, pake "cute cartoon cat / dog, big eyes". Kalo TUMBUHAN, pake "cute cartoon plant with eyes and smile". Kalo DEWASA, pake "adult man age 30" dll. Jangan campur.
-${isNarator?`MODE: NARATOR MANUSIA + SUBJEK BISA APA AJA: Karakter 1 = NARATOR MANUSIA, dia yang NGOMONG semua narasi, dia berdiri / nunjuk ke subjek. Karakter 2 = SUBJEK, dia yang DIJELASIN, TIDAK NGOMONG, cuma ekspresi + pose sesuai tema. Subjek bisa manusia / bakteri / hewan / tumbuhan / benda, sesuai JENIS SUBJEK di atas. POSISI NARATOR BEDA TIAP SCENE: S1 ${posisiPerScene[0]} | S2 ${posisiPerScene[1]} | S3 ${posisiPerScene[2]} | S4 ${posisiPerScene[3]} | S5 ${posisiPerScene[4]}` : isDuaOrang ? `MODE PERCAKAPAN 2 ORANG.` : `MODE 1 ORANG.`}
-TUGAS: Bikinin 1 ide FAKTA ANEH tentang ${tema}, 30 detik, 5 scene, bahasa Indonesia gaul.
-Output format persis, pake ### :
-###JUDUL###\nFAKTA ANEH: [Fakta nya]\n###KARAKTER###\n${isNarator?'3 baris kalo perlu. Baris 1: "Narator: ..." + nama + umur + rambut + baju (MANUSIA). Baris 2: "Subjek: ..." + nama + JENISNYA (manusia / bakteri / hewan / tumbuhan / benda) + ciri khasnya. Kalo jenisnya MANUSIA + BAKTERI, tambahin Baris 3: "Maskot: ..." bakteri lucu nya.':'1-2 baris karakter'}\n###SKRIP###\n${isNarator?'Skrip HANYA diomongin Narator. Format: "Narator: FAKTA ANEH: ..."':'Skrip 30 detik'} Sebut fakta + anehnya + pertanyaan komen. Sebutin bakteri / hewan / tumbuhan nya kalo ada.\n###SCENE###\nSCENE 1-5, tiap scene WAJIB ada: TEKS LAYAR + DESKRIPSI GAMBAR + JENIS SUBJEK + POSE SUBJEK + POSISI NARATOR + ekspresi subjek. Kalo temanya bakteri, di tiap scene harus ada deskripsi bakteri lucu nya lagi ngapain.\n###GAMBAR###\n5 baris, 1 baris 1 prompt gambar, bahasa Inggris. Format: "[Narator Manusia] + [Subjek sesuai jenis], 2D cartoon, expressive, dark navy blue background #0B1E3A, no text, vertical" + deskripsi scene + POSE + POSISI. Kalo subjeknya bakteri, contoh: "cute cartoon bacteria mascot, round light green, big eyes, smiling, tiny arms, floating, eating sweat drops". Kalo hewan: "cute cartoon orange cat, big eyes, sleeping". Kalo tumbuhan: "cute cartoon plant with eyes and smile, dancing". Kalo manusia+bakteri: "adult man + 3 cute bacteria mascots on his armpit". POSISI: Baris 1 = ${posisiPerScene[0]}. Baris 2 = ${posisiPerScene[1]}. Baris 3 = ${posisiPerScene[2]}. Baris 4 = ${posisiPerScene[3]}. Baris 5 = ${posisiPerScene[4]}. JANGAN pake nomor, JANGAN kata Scene. Karakter di 5 baris SAMA PERSIS.\n###KLING###\n5 baris, 1 baris 1 prompt video, bahasa Inggris, gerakan simpel + POSE sesuai tema + bakteri/hewan/tanaman nya bergerak lucu. JANGAN nomor, JANGAN Scene.\n###CAPCUT###\n5 baris, 1 baris 1 teks layar per scene, bahasa Indonesia, PENDEK max 6 kata. JANGAN nomor, JANGAN Scene. Baris ke-6: Urutan video: Scene 1 + Scene 2 + Scene 3 + Scene 4 + Scene 5\n###TIKTOK###\nCAPTION: mulai "FAKTA ANEH:" + fakta + pertanyaan komen. HASHTAG: #faktaaneh #faktaunik #funfact #fyp`}]})});
+POSE SESUAI TEMA: Mimpi = tiduran. Berenang = di kolam. Bakteri = bakteri lagi pesta makan keringat, kentut gas, loncat. Kucing = kucing tidur/main/mimpi. Tumbuhan = tanaman goyang kena musik. DILARANG semua berdiri kayak foto KTP.
+1 PROMPT = GAMBAR + VIDEO: Kamu HANYA bikin 1 prompt per scene, dipake buat gambar dan video.
+KATA AMAN: Hanya kalo bayi, pake "cute cartoon toddler character, fully clothed". Kalo BAKTERI, pake "cute cartoon bacteria mascot, round green, big eyes, smiling, friendly, not scary". Kalo HEWAN, "cute cartoon cat, big eyes". Kalo TUMBUHAN, "cute cartoon plant with eyes and smile". Kalo DEWASA, "adult man age 30".
+MODE: NARATOR MANUSIA + SUBJEK BISA APA AJA: Narator = manusia yang NGOMONG semua narasi. Subjek = yang DIJELASIN, TIDAK NGOMONG. POSISI NARATOR BEDA TIAP SCENE: S1 ${posisiPerScene[0]} | S2 ${posisiPerScene[1]} | S3 ${posisiPerScene[2]} | S4 ${posisiPerScene[3]} | S5 ${posisiPerScene[4]}
+TUGAS: 1 ide FAKTA ANEH tentang ${tema}, 30 detik, 5 scene, bahasa Indonesia gaul.
+Output persis pake ### :
+###JUDUL###\nFAKTA ANEH: [Fakta nya]\n###KARAKTER###\nBaris 1: "Narator: ..." nama + umur + rambut + baju. Baris 2: "Subjek: ..." nama + JENISNYA (manusia / bakteri / hewan / tumbuhan / benda) + ciri khas. Kalo MANUSIA + BAKTERI, Baris 3: "Maskot: ..." bakteri lucu nya.\n###SKRIP###\nSkrip HANYA diomongin Narator. Format: "Narator: FAKTA ANEH: ..." Sebut fakta + anehnya + pertanyaan komen.\n###SCENE###\nSCENE 1-5, tiap scene: TEKS LAYAR (max 6 kata) + POSE SUBJEK + POSISI NARATOR + GERAKAN VIDEO (gerakan halus).\n###GAMBAR###\n5 baris, 1 baris 1 prompt, bahasa Inggris. Format: "[Narator] + [Subjek], 2D cartoon, expressive, dark navy blue background #0B1E3A, no text, vertical" + deskripsi scene + POSE + POSISI. POSISI: Baris 1 = ${posisiPerScene[0]}. Baris 2 = ${posisiPerScene[1]}. Baris 3 = ${posisiPerScene[2]}. Baris 4 = ${posisiPerScene[3]}. Baris 5 = ${posisiPerScene[4]}. JANGAN nomor, JANGAN kata Scene. Karakter SAMA PERSIS 5 baris.\n###CAPCUT###\n5 baris, 1 baris 1 teks layar per scene, bahasa Indonesia, max 6 kata. JANGAN nomor, JANGAN Scene. Baris ke-6: Urutan video: Scene 1 + Scene 2 + Scene 3 + Scene 4 + Scene 5\n###TIKTOK###\nCAPTION: mulai "FAKTA ANEH:" + fakta + pertanyaan komen. HASHTAG: #faktaaneh #faktaunik #funfact #fyp`}]})});
     const data=await res.json(); if(data.error){ document.getElementById('status').innerText='Error: '+data.error.message; return; }
     const text=data.choices[0].message.content; function getPart(n){ const p=text.split('###'+n+'###'); if(p.length<2) return ''; return p[1].split('###')[0].trim(); }
-    lastData.judul=getPart('JUDUL'); lastData.karakter=getPart('KARAKTER'); lastData.skrip=getPart('SKRIP'); lastData.scene=getPart('SCENE'); lastData.tiktok=getPart('TIKTOK'); lastData.gambarLines=getPart('GAMBAR').split('\n').filter(l=>l.trim()).map(l=>sanitizePrompt(l)); lastData.klingLines=getPart('KLING').split('\n').filter(l=>l.trim()).map(l=>sanitizePrompt(l)); lastData.capcutLines=getPart('CAPCUT').split('\n').filter(l=>l.trim());
-    if(isAcak){ lockedKarakter = lastData.karakter; lockedKarakter2 = ''; } else { if(k1==='auto' && lastData.karakter) lockedKarakter = lastData.karakter; if(!lockedKarakter) lockedKarakter = lastData.karakter || 'Narrator'; }
-    document.getElementById('status').innerText='Jadi! Subjek udah sesuai tema.';
-    document.getElementById('finalSkrip').value = lastData.skrip.replace(/Narator:\s*/g,'');
-    document.getElementById('result').innerHTML=`<div class="box box-karakter"><div class="box-title">🔒 TERKUNCI UNTUK VIDEO INI AJA - Cek Subjeknya Udah Bener Belum? (Bakteri / Hewan / Tanaman / Manusia?)</div><div class="value">${lockedKarakter}${lockedKarakter2?'\n'+lockedKarakter2:''}</div><div class="small" style="text-align:left;color:#ccc">Kalo tema ada bakteri tapi di karakter gak ada bakteri nya, generate ulang 1x lagi.</div></div><div class="card"><div class="label">JUDUL</div><div class="value">${lastData.judul}</div><button class="copy mini" onclick="copyText('${lastData.judul.replace(/'/g,"\\'")}', 'JUDUL')">📋 COPY JUDUL</button><div class="label" style="margin-top:12px">SKRIP YANG DIOMONGIN NARATOR</div><div class="value">${lastData.skrip}</div><button class="copy mini" onclick="copyText('${lastData.skrip.replace(/'/g,"\\'")}', 'SKRIP')">📋 COPY SKRIP</button><div class="label" style="margin-top:12px">SCENE + JENIS SUBJEK + POSE + POSISI</div><div class="value">${lastData.scene}</div></div><div class="box box-gambar"><div class="box-title">🎨 1. PROMPT GAMBAR - Cek Bakteri / Hewan / Tanaman nya Ada Gak?</div>${renderPerScene(lastData.gambarLines,'GAMBAR')}</div><div class="box box-kling"><div class="box-title">🎬 2. PROMPT VIDEO</div>${renderPerScene(lastData.klingLines,'KLING')}</div><div class="box box-capcut"><div class="box-title">✂️ 3. TEKS LAYAR</div>${renderPerScene(lastData.capcutLines,'CAPCUT')}</div><div class="box box-tiktok"><div class="box-title">📱 4. BUAT DI TIKTOK</div><div class="value">${lastData.tiktok}</div><button class="copy mini" onclick="copyText('${lastData.tiktok.replace(/'/g,"\\'")}', 'TIKTOK')">📋 COPY BUAT TIKTOK</button></div>`;
+    lastData.judul=getPart('JUDUL'); lastData.karakter=getPart('KARAKTER'); lastData.skrip=getPart('SKRIP'); lastData.scene=getPart('SCENE'); lastData.tiktok=getPart('TIKTOK'); lastData.gambarLines=getPart('GAMBAR').split('\n').filter(l=>l.trim()).map(l=>sanitize(l)); lastData.klingLines=lastData.gambarLines.map((g,i)=>makeVideoPromptFromImage(g,i)); lastData.capcutLines=getPart('CAPCUT').split('\n').filter(l=>l.trim());
+    lockedKarakter=lastData.karakter;
+    document.getElementById('status').innerText='✅ Ide jadi! Lanjut ke Step 2 di bawah.';
+    document.getElementById('finalSkrip').value=lastData.skrip.replace(/Narator:\s*/g,'');
+    document.getElementById('tiktokBox').innerText=lastData.tiktok;
+    document.getElementById('result').innerHTML=`<div class="label">JUDUL</div><div class="value">${lastData.judul}</div><div class="label">KARAKTER - Sama di 5 Scene</div><div class="value">${lastData.karakter}</div><div class="label">SKRIP - Yang Diomongin Narator</div><div class="value">${lastData.skrip}</div><div class="label">SCENE 1-5</div><div class="value">${lastData.scene}</div>`;
     buildImageSection(); buildVideoSection(); buildFinalSection();
   }catch(e){ document.getElementById('status').innerText='Gagal: '+e.message; }
 }
-function buildImageSection(){ const sec=document.getElementById('imageSection'); sec.style.display='block'; let html=''; for(let i=0;i<5;i++){ const p=(lastData.gambarLines[i]||'').replace(/"/g,'&quot;'); const posLabel = isNarator ? getPosisiLabel(i) : ''; html+=`<div class="scene-item"><b>GAMBAR SCENE ${i+1} - ${posLabel} - Cek Bakteri / Hewan / Tanaman nya Ada?</b><textarea id="iprompt${i}">${p}</textarea><button class="copy mini" style="background:#a78bfa;color:#000" onclick="generateOneImage(${i})">🎨 Bikin Gambar ${i+1} - ${posLabel}</button><div class="small" id="ist${i}" style="color:#ddd"></div><img id="iimg${i}" class="prev"><a id="idl${i}" class="dl" download="fakta-aneh-gambar-${i+1}.png">⬇️ Download Gambar ${i+1}</a></div>`; } document.getElementById('imageList').innerHTML=html; }
-async function generateAllImages(){ for(let i=0;i<5;i++){ await generateOneImage(i); } }
+function buildImageSection(){ const sec=document.getElementById('imageSection'); sec.classList.remove('hide'); let html=''; for(let i=0;i<5;i++){ const pos=getPosisiLabel(i); html+=`<div class="item"><b>Gambar ${i+1} - ${pos}</b><button class="btn-purple" style="margin-top:8px" onclick="generateOneImage(${i})">🎨 Bikin Gambar ${i+1}</button><div class="status" id="ist${i}"></div><img id="iimg${i}" class="prev"><a id="idl${i}" class="dl" download="gambar-${i+1}.png">⬇️ Download Gambar ${i+1}</a><textarea id="iprompt${i}" class="hide">${(lastData.gambarLines[i]||'').replace(/"/g,'&quot;')}</textarea></div>`; } document.getElementById('imageList').innerHTML=html; }
+async function generateAllImages(){ for(let i=0;i<5;i++) await generateOneImage(i); }
 async function generateOneImage(i){
-  const key=document.getElementById('apiKey').value.trim();
-  let prompt=document.getElementById('iprompt'+i).value.trim();
-  const st=document.getElementById('ist'+i);
-  if(!prompt){ st.innerText='❌ Prompt kosong'; return; }
-  prompt = sanitizePrompt(prompt);
-  if(isNarator && posisiPerScene[i]){ prompt = posisiPerScene[i] + ', ' + prompt; }
-  if(lockedKarakter && !prompt.toLowerCase().includes('same character') && !prompt.toLowerCase().includes('two characters')){ prompt=lockedKarakter+(lockedKarakter2?','+lockedKarakter2:'')+', '+prompt; }
-  prompt = sanitizePrompt(prompt) + ', family-friendly wholesome cartoon, fully clothed, safe for kids, cheerful, cute mascot style';
-  st.innerText='⏳ Nano Banana lagi gambar... '+getPosisiLabel(i);
+  const key=document.getElementById('apiKey').value.trim(); let prompt=document.getElementById('iprompt'+i).value.trim(); const st=document.getElementById('ist'+i);
+  if(!prompt){ st.innerText='❌ Prompt kosong'; return; } prompt=sanitize(prompt); if(posisiPerScene[i]) prompt=posisiPerScene[i]+', '+prompt; if(lockedKarakter) prompt=lockedKarakter+', '+prompt; prompt=sanitize(prompt)+', family-friendly wholesome cartoon, fully clothed, safe for kids, cheerful, cute mascot style';
+  st.innerText='⏳ Lagi gambar... '+getPosisiLabel(i);
   try{
     const res=await fetch('https://openrouter.ai/api/v1/images',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},body:JSON.stringify({model:document.getElementById('imageModel').value,prompt:prompt+', vertical 9:16, 2D cartoon, dark navy blue background #0B1E3A, consistent character, no text',size:'1024x1536',n:1})});
-    const data=await res.json();
-    const b64=data.data?.[0]?.b64_json||data.data?.[0]?.url||data.data?.[0]?.image_url;
-    if(!b64){
-      const txt=JSON.stringify(data);
-      if(txt.includes('PROHIBITED')||txt.includes('blocked')){ st.innerText='❌ Ke-block Gemini. Ganti ke GPT Image.'; } else { st.innerText='❌ Gagal: '+txt.slice(0,250); }
-      return;
-    }
-    const src=b64.startsWith('http')||b64.startsWith('data:')?b64:'data:image/png;base64,'+b64;
-    const im=document.getElementById('iimg'+i); im.src=src; im.style.display='block';
-    const dl=document.getElementById('idl'+i); dl.href=src; dl.style.display='block';
-    st.innerText='✅ Gambar '+(i+1)+' JADI! '+getPosisiLabel(i)+' - Bakteri / Hewan / Tanaman nya keliatan?';
+    const data=await res.json(); const b64=data.data?.[0]?.b64_json||data.data?.[0]?.url||data.data?.[0]?.image_url;
+    if(!b64){ const txt=JSON.stringify(data); st.innerText=txt.includes('blocked')?'❌ Ke-block. Ganti Model Gambar ke GPT Image.':'❌ Gagal: '+txt.slice(0,200); return; }
+    const src=b64.startsWith('http')||b64.startsWith('data:')?b64:'data:image/png;base64,'+b64; const im=document.getElementById('iimg'+i); im.src=src; im.style.display='block'; const dl=document.getElementById('idl'+i); dl.href=src; dl.style.display='block'; st.innerText='✅ Gambar '+(i+1)+' jadi! Download, upload ke catbox.moe, tempel ke Video '+(i+1)+' di Step 3.';
+    const vp=document.getElementById('vprompt'+i); if(vp) vp.value=makeVideoPromptFromImage(document.getElementById('iprompt'+i).value,i);
   }catch(e){ st.innerText='❌ Error: '+e.message; }
 }
-function buildVideoSection(){ const sec=document.getElementById('videoSection'); sec.style.display='block'; let html=''; for(let i=0;i<5;i++){ const p=(lastData.klingLines[i]||'').replace(/"/g,'&quot;'); const gp=(lastData.gambarLines[i]||''); const posLabel = isNarator ? getPosisiLabel(i) : ''; html+=`<div class="scene-item"><b>VIDEO SCENE ${i+1} - ${posLabel}</b><div class="small" style="text-align:left">${gp.slice(0,120)}...</div><input type="file" accept="image/*" id="vfile${i}" style="margin-top:8px"><img id="vprev${i}" class="prev"><input id="vimg${i}" placeholder="Tempel LINK Gambar ${i+1} dari catbox.moe"><label class="label" style="margin-top:8px">PROMPT VIDEO SCENE ${i+1}</label><textarea id="vprompt${i}">${p}</textarea><button class="copy mini" style="background:#22c55e;color:#000" onclick="generateOneVideo(${i})">▶️ Generate Video ${i+1}</button><div class="vstatus" id="vst${i}"></div><video id="vvid${i}" controls playsinline></video><a id="vdl${i}" class="dl" download="fakta-aneh-scene-${i+1}.mp4">⬇️ Download Video ${i+1}</a></div>`; } document.getElementById('videoList').innerHTML=html; for(let i=0;i<5;i++){ document.getElementById('vfile'+i).addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const im=document.getElementById('vprev'+i); im.src=URL.createObjectURL(f); im.style.display='block'; }); } }
-async function generateAllVideos(){ for(let i=0;i<5;i++){ await generateOneVideo(i); } }
+function buildVideoSection(){ const sec=document.getElementById('videoSection'); sec.classList.remove('hide'); let html=''; for(let i=0;i<5;i++){ const pos=getPosisiLabel(i); html+=`<div class="item"><b>Video ${i+1} - ${pos} - Dari Gambar ${i+1}</b><div class="small" style="text-align:left">Tempel link Gambar ${i+1} dari catbox.moe di sini:</div><input id="vimg${i}" placeholder="Tempel LINK Gambar ${i+1} dari catbox.moe"><textarea id="vprompt${i}" class="hide">${(lastData.klingLines[i]||'').replace(/"/g,'&quot;')}</textarea><button class="btn-green" onclick="generateOneVideo(${i})">▶️ Generate Video ${i+1}</button><div class="status" id="vst${i}"></div><video id="vvid${i}" controls playsinline></video><a id="vdl${i}" class="dl" download="video-${i+1}.mp4">⬇️ Download Video ${i+1}</a></div>`; } document.getElementById('videoList').innerHTML=html; }
+async function generateAllVideos(){ for(let i=0;i<5;i++) await generateOneVideo(i); }
 async function generateOneVideo(i){
-  const key=document.getElementById('apiKey').value.trim(); const model=document.getElementById('videoModel').value; const ratio=document.getElementById('videoRatio').value; const secs=document.getElementById('videoSecs').value; const img=document.getElementById('vimg'+i).value.trim(); let prompt=document.getElementById('vprompt'+i).value.trim(); const st=document.getElementById('vst'+i);
-  if(!key){ st.textContent='❌ Isi API Key dulu!'; return; } if(!img.startsWith('http')){ st.textContent='❌ Gambar harus LINK URL'; return; } if(!prompt){ st.textContent='❌ Prompt kosong!'; return; }
-  prompt = sanitizePrompt(prompt);
-  if(isNarator && posisiPerScene[i]){ prompt = posisiPerScene[i] + ', ' + prompt; }
-  if(lockedKarakter && !prompt.toLowerCase().includes('same character') && !prompt.toLowerCase().includes('two characters')){ prompt=lockedKarakter+(lockedKarakter2?','+lockedKarakter2:'')+', '+prompt; }
-  st.textContent='⏳ Mengirim ke OpenRouter... '+getPosisiLabel(i);
+  const key=document.getElementById('apiKey').value.trim(); const model=document.getElementById('videoModel').value; const img=document.getElementById('vimg'+i).value.trim(); const st=document.getElementById('vst'+i);
+  if(!key){ st.textContent='❌ Isi API Key!'; return; } if(!img.startsWith('http')){ st.textContent='❌ Tempel link Gambar '+(i+1)+' dari catbox.moe dulu!'; return; }
+  let prompt=makeVideoPromptFromImage(document.getElementById('iprompt'+i).value,i); document.getElementById('vprompt'+i).value=prompt; prompt=sanitize(prompt); if(posisiPerScene[i]) prompt=posisiPerScene[i]+', '+prompt;
+  st.textContent='⏳ Bikin video dari Gambar '+(i+1)+'...';
   try{
-    const res=await fetch('https://openrouter.ai/api/v1/videos',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},body:JSON.stringify({model:model,prompt:prompt,image:img,size:ratio==='9:16'?'720x1280':'1280x720',seconds:parseInt(secs),aspect_ratio:ratio})});
-    const data=await res.json(); if(!res.ok){ st.textContent='❌ Gagal: '+(data.error?.message||JSON.stringify(data).slice(0,200)); return; }
-    const jobId=data.id||data.data?.id; if(!jobId){ st.textContent='✅ Terkirim'; return; }
-    st.textContent='⏳ Job '+jobId+' diproses...';
-    for(let k=0;k<30;k++){ await new Promise(r=>setTimeout(r,10000)); const pr=await fetch('https://openrouter.ai/api/v1/videos/'+jobId,{headers:{'Authorization':'Bearer '+key}}); const pj=await pr.json(); const d=pj.data||pj; const status=(d.status||pj.status||'').toLowerCase(); st.textContent='⏳ Status: '+status+' ('+(k+1)+'/30)'; if(status==='failed'||status==='error'){ st.textContent='❌ Gagal: '+JSON.stringify(pj).slice(0,300); break; } if(status==='completed'||status==='succeeded'||status==='complete'){ st.textContent='⏳ Lagi ngambil video...'; try{ let blob=null; const cr=await fetch('https://openrouter.ai/api/v1/videos/'+jobId+'/content',{headers:{'Authorization':'Bearer '+key}}); if(cr.ok) blob=await cr.blob(); if(!blob||blob.size<10000){ let vUrl=d.video_url||d.output_url||d.url||null; if(!vUrl&&Array.isArray(d.output)){ const o=d.output[0]; vUrl=typeof o==='string'?o:(o?.url||null); } if(vUrl){ const vr=await fetch(vUrl,{headers:{'Authorization':'Bearer '+key}}); if(vr.ok) blob=await vr.blob(); } } if(!blob||blob.size<10000){ st.textContent='❌ Video kosong'; break; } const blobUrl=URL.createObjectURL(blob); const v=document.getElementById('vvid'+i); v.src=blobUrl; v.style.display='block'; v.load(); const dl=document.getElementById('vdl'+i); dl.href=blobUrl; dl.download='fakta-aneh-scene-'+(i+1)+'.mp4'; dl.style.display='block'; st.textContent='✅ Video '+(i+1)+' JADI! '+(blob.size/1024/1024).toFixed(1)+' MB'; }catch(e){ st.textContent='❌ Gagal ambil video: '+e.message; } break; } }
+    const res=await fetch('https://openrouter.ai/api/v1/videos',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},body:JSON.stringify({model:model,prompt:prompt,image:img,size:'720x1280',seconds:5,aspect_ratio:'9:16'})});
+    const data=await res.json(); if(!res.ok){ st.textContent='❌ Gagal: '+(data.error?.message||JSON.stringify(data).slice(0,200)); return; } const jobId=data.id||data.data?.id; if(!jobId){ st.textContent='✅ Terkirim'; return; } st.textContent='⏳ Job '+jobId+' diproses...';
+    for(let k=0;k<30;k++){ await new Promise(r=>setTimeout(r,10000)); const pr=await fetch('https://openrouter.ai/api/v1/videos/'+jobId,{headers:{'Authorization':'Bearer '+key}}); const pj=await pr.json(); const d=pj.data||pj; const status=(d.status||pj.status||'').toLowerCase(); st.textContent='⏳ Status: '+status+' ('+(k+1)+'/30)'; if(status==='failed'||status==='error'){ st.textContent='❌ Gagal: '+JSON.stringify(pj).slice(0,300); break; } if(status==='completed'||status==='succeeded'||status==='complete'){ try{ let blob=null; const cr=await fetch('https://openrouter.ai/api/v1/videos/'+jobId+'/content',{headers:{'Authorization':'Bearer '+key}}); if(cr.ok) blob=await cr.blob(); if(!blob||blob.size<10000){ let vUrl=d.video_url||d.output_url||d.url||null; if(!vUrl&&Array.isArray(d.output)){ const o=d.output[0]; vUrl=typeof o==='string'?o:(o?.url||null); } if(vUrl){ const vr=await fetch(vUrl,{headers:{'Authorization':'Bearer '+key}}); if(vr.ok) blob=await vr.blob(); } } if(!blob||blob.size<10000){ st.textContent='❌ Video kosong'; break; } const blobUrl=URL.createObjectURL(blob); const v=document.getElementById('vvid'+i); v.src=blobUrl; v.style.display='block'; v.load(); const dl=document.getElementById('vdl'+i); dl.href=blobUrl; dl.download='video-'+(i+1)+'.mp4'; dl.style.display='block'; st.textContent='✅ Video '+(i+1)+' jadi! Sama kayak Gambar '+(i+1)+'.'; }catch(e){ st.textContent='❌ Gagal ambil video: '+e.message; } break; } }
   }catch(e){ st.textContent='❌ Error: '+e.message; }
 }
-function buildFinalSection(){ let html=''; for(let i=0;i<5;i++){ const txt=(lastData.capcutLines[i]||'').replace(/"/g,'&quot;'); html+=`<div class="scene-item"><b>FINAL VIDEO SCENE ${i+1}</b><input type="file" accept="video/*" id="ffile${i}"><div class="small" style="text-align:left">Upload video Scene ${i+1} yang udah lu download.</div><label class="label" style="margin-top:6px">TEKS LAYAR SCENE ${i+1}</label><input id="ftext${i}" value="${txt}"></div>`; } document.getElementById('finalList').innerHTML=html; }
+function buildFinalSection(){ let html=''; for(let i=0;i<5;i++){ const txt=(lastData.capcutLines[i]||'').replace(/"/g,'&quot;'); html+=`<div class="item"><b>Video Final - Scene ${i+1}</b><input type="file" accept="video/*" id="ffile${i}"><div class="small" style="text-align:left">Upload Video ${i+1} yang udah di-download di Step 3.</div><label class="label">TEKS LAYAR SCENE ${i+1}</label><input id="ftext${i}" value="${txt}"></div>`; } document.getElementById('finalList').innerHTML=html; }
 buildFinalSection();
-async function generateVoice(){ const key=document.getElementById('apiKey').value.trim(); const st=document.getElementById('voiceStatus'); const skrip=document.getElementById('finalSkrip').value.trim(); if(!key){ st.textContent='❌ Isi API Key dulu!'; return; } if(!skrip){ st.textContent='❌ Skrip kosong!'; return; } st.textContent='⏳ AI lagi bikin suara yang jelasin...'; try{ const res=await fetch('https://openrouter.ai/api/v1/audio/speech',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},body:JSON.stringify({model:document.getElementById('voiceModel').value,input:skrip,voice:document.getElementById('voiceType').value})}); if(!res.ok){ const t=await res.text(); st.textContent='❌ Gagal suara: '+t.slice(0,250); return; } const blob=await res.blob(); voiceBlobUrl=URL.createObjectURL(blob); const a=document.getElementById('voiceAudio'); a.src=voiceBlobUrl; a.style.display='block'; a.load(); st.textContent='✅ Suara yang jelasin JADI!'; }catch(e){ st.textContent='❌ Error suara: '+e.message; } }
-async function gabungFinal(){ const st=document.getElementById('finalStatus'); const files=[]; for(let i=0;i<5;i++){ const inp=document.getElementById('ffile'+i); if(!inp.files[0]){ st.textContent='❌ Video Scene '+(i+1)+' belum di-upload!'; return; } files.push(inp.files[0]); } st.textContent='⏳ Lagi gabungin 5 video + suara + teks... Jangan tutup web.'; try{ const canvas=document.createElement('canvas'); canvas.width=720; canvas.height=1280; const ctx=canvas.getContext('2d'); const stream=canvas.captureStream(30); let audioDest=null, audioCtx=null; if(voiceBlobUrl){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); audioDest=audioCtx.createMediaStreamDestination(); const audioEl=new Audio(voiceBlobUrl); const src=audioCtx.createMediaElementSource(audioEl); src.connect(audioDest); src.connect(audioCtx.destination); audioEl.play(); audioDest.stream.getAudioTracks().forEach(t=>stream.addTrack(t)); } const rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9'}); const chunks=[]; rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); }; const done=new Promise(res=>rec.onstop=res); rec.start(200); for(let i=0;i<5;i++){ const v=document.createElement('video'); v.src=URL.createObjectURL(files[i]); v.muted=true; v.playsInline=true; await new Promise(res=>{ v.onloadedmetadata=()=>{ v.play(); res(); }; }); const teks=document.getElementById('ftext'+i).value||''; const start=performance.now(); await new Promise(res=>{ const draw=()=>{ if(performance.now()-start>6000 || v.ended){ res(); return; } ctx.fillStyle='#000'; ctx.fillRect(0,0,720,1280); const vr=v.videoWidth/v.videoHeight; const cr=720/1280; let dw,dh,dx,dy; if(vr>cr){ dh=1280; dw=dh*vr; dx=(720-dw)/2; dy=0; } else { dw=720; dh=dw/vr; dx=0; dy=(1280-dh)/2; } ctx.drawImage(v,dx,dy,dw,dh); if(teks){ ctx.font='bold 42px Arial'; ctx.textAlign='center'; const words=teks.split(' '); let lines=[]; let line=''; words.forEach(w=>{ const test=line+' '+w; if(ctx.measureText(test).width>640 && line){ lines.push(line.trim()); line=w; } else line=test; }); if(line) lines.push(line.trim()); const boxH=lines.length*52+30; ctx.fillStyle='rgba(0,0,0,0.65)'; ctx.fillRect(20,90,680,boxH); ctx.fillStyle='#fff'; lines.forEach((ln,idx)=>{ ctx.fillText(ln,360,140+idx*52); }); } ctx.fillStyle='#a78bfa'; ctx.font='bold 24px Arial'; ctx.fillText('SCENE '+(i+1)+'/5',360,1240); requestAnimationFrame(draw); }; draw(); }); v.pause(); } rec.stop(); await done; const blob=new Blob(chunks,{type:'video/webm'}); const url=URL.createObjectURL(blob); const fv=document.getElementById('finalVideo'); fv.src=url; fv.style.display='block'; fv.load(); const dl=document.getElementById('finalDl'); dl.href=url; dl.download='fakta-aneh-final.webm'; dl.style.display='block'; st.textContent='✅ VIDEO FINAL JADI! '+(blob.size/1024/1024).toFixed(1)+' MB. Download, posting TikTok.'; }catch(e){ st.textContent='❌ Gagal gabung: '+e.message; } }
+async function generateVoice(){ const key=document.getElementById('apiKey').value.trim(); const st=document.getElementById('voiceStatus'); const skrip=document.getElementById('finalSkrip').value.trim(); if(!key){ st.textContent='❌ Isi API Key!'; return; } if(!skrip){ st.textContent='❌ Skrip kosong!'; return; } st.textContent='⏳ Lagi bikin suara...'; try{ const res=await fetch('https://openrouter.ai/api/v1/audio/speech',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},body:JSON.stringify({model:'openai/gpt-4o-mini-tts',input:skrip,voice:document.getElementById('voiceType').value})}); if(!res.ok){ const t=await res.text(); st.textContent='❌ Gagal suara: '+t.slice(0,200); return; } const blob=await res.blob(); voiceBlobUrl=URL.createObjectURL(blob); const a=document.getElementById('voiceAudio'); a.src=voiceBlobUrl; a.style.display='block'; a.load(); st.textContent='✅ Suara jadi! Pencet play buat dengerin.'; }catch(e){ st.textContent='❌ Error suara: '+e.message; } }
+async function gabungFinal(){ const st=document.getElementById('finalStatus'); const files=[]; for(let i=0;i<5;i++){ const inp=document.getElementById('ffile'+i); if(!inp.files[0]){ st.textContent='❌ Video Scene '+(i+1)+' belum di-upload!'; return; } files.push(inp.files[0]); } st.textContent='⏳ Lagi gabungin 5 video + suara + teks... Jangan tutup web.'; try{ const canvas=document.createElement('canvas'); canvas.width=720; canvas.height=1280; const ctx=canvas.getContext('2d'); const stream=canvas.captureStream(30); let audioDest=null, audioCtx=null; if(voiceBlobUrl){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); audioDest=audioCtx.createMediaStreamDestination(); const audioEl=new Audio(voiceBlobUrl); const src=audioCtx.createMediaElementSource(audioEl); src.connect(audioDest); src.connect(audioCtx.destination); audioEl.play(); audioDest.stream.getAudioTracks().forEach(t=>stream.addTrack(t)); } const rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9'}); const chunks=[]; rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); }; const done=new Promise(res=>rec.onstop=res); rec.start(200); for(let i=0;i<5;i++){ const v=document.createElement('video'); v.src=URL.createObjectURL(files[i]); v.muted=true; v.playsInline=true; await new Promise(res=>{ v.onloadedmetadata=()=>{ v.play(); res(); }; }); const teks=document.getElementById('ftext'+i).value||''; const start=performance.now(); await new Promise(res=>{ const draw=()=>{ if(performance.now()-start>6000 || v.ended){ res(); return; } ctx.fillStyle='#000'; ctx.fillRect(0,0,720,1280); const vr=v.videoWidth/v.videoHeight; const cr=720/1280; let dw,dh,dx,dy; if(vr>cr){ dh=1280; dw=dh*vr; dx=(720-dw)/2; dy=0; } else { dw=720; dh=dw/vr; dx=0; dy=(1280-dh)/2; } ctx.drawImage(v,dx,dy,dw,dh); if(teks){ ctx.font='bold 42px Arial'; ctx.textAlign='center'; const words=teks.split(' '); let lines=[]; let line=''; words.forEach(w=>{ const test=line+' '+w; if(ctx.measureText(test).width>640 && line){ lines.push(line.trim()); line=w; } else line=test; }); if(line) lines.push(line.trim()); const boxH=lines.length*52+30; ctx.fillStyle='rgba(0,0,0,0.65)'; ctx.fillRect(20,90,680,boxH); ctx.fillStyle='#fff'; lines.forEach((ln,idx)=>{ ctx.fillText(ln,360,140+idx*52); }); } ctx.fillStyle='#a78bfa'; ctx.font='bold 24px Arial'; ctx.fillText('SCENE '+(i+1)+'/5',360,1240); requestAnimationFrame(draw); }; draw(); }); v.pause(); } rec.stop(); await done; const blob=new Blob(chunks,{type:'video/webm'}); const url=URL.createObjectURL(blob); const fv=document.getElementById('finalVideo'); fv.src=url; fv.style.display='block'; fv.load(); const dl=document.getElementById('finalDl'); dl.href=url; dl.download='fakta-aneh-final.webm'; dl.style.display='block'; st.textContent='✅ VIDEO FINAL JADI! Download, lanjut ke Step 5 Posting TikTok di bawah.'; }catch(e){ st.textContent='❌ Gagal gabung: '+e.message; } }
 </script>
 </body>
 </html>
