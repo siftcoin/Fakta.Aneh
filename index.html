@@ -22,31 +22,68 @@ button.mini{padding:8px;font-size:12px;margin-top:6px}
 .box-kling{background:#0e2a1e;border:1px solid #22c55e}
 .box-capcut{background:#1e2a0e;border:1px solid #eab308}
 .box-tiktok{background:#2a0e1e;border:1px solid #ec4899}
+.box-video{background:#0e1e2a;border:1px solid #38bdf8}
 .box-title{font-weight:bold;font-size:13px;margin-bottom:6px}
 .scene-item{background:rgba(255,255,255,0.06);border-radius:10px;padding:10px;margin-bottom:10px}
 .scene-text{font-size:13px;line-height:1.6;white-space:pre-wrap}
+textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #333;background:#0f0f1a;color:white;box-sizing:border-box;min-height:70px}
+img.prev{width:100%;border-radius:10px;display:none;margin-top:8px;max-height:280px;object-fit:cover}
+video{width:100%;border-radius:10px;display:none;margin-top:8px}
+a.dl{display:none;text-align:center;background:#fff;color:#000;padding:10px;border-radius:10px;margin-top:8px;font-weight:700;text-decoration:none}
+.vstatus{font-size:12px;color:#a5f3c2;margin-top:6px;min-height:16px}
 </style>
 </head>
 <body>
 <h1>🤯 Fakta.Aneh</h1>
-<p class="sub">Generator Ide TikTok @fakta.aneh00</p>
+<p class="sub">Generator Ide TikTok @fakta.aneh00 - 1 Website Semua Jadi</p>
 <input id="apiKey" type="password" placeholder="API Key OpenRouter (sk-or-v1-...)" oninput="localStorage.setItem('fakta_key', this.value)">
+<label class="label">MODEL IDE / NASKAH</label>
 <select id="model">
   <option value="deepseek/deepseek-v4.1-flash-1017">DeepSeek V4.1 Flash</option>
   <option value="deepseek/deepseek-v4-pro-0423">DeepSeek V4 Pro</option>
   <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
 </select>
-<input id="tema" type="text" placeholder="Tema">
+<label class="label">MODEL GAMBAR - PALING BAGUS TERUPDATE DESEMBER 2026</label>
+<select id="imageModel">
+  <option value="google/gemini-nano-banana-3">Nano Banana 3 - TERBARU, Karakter Paling Konsisten ⭐</option>
+  <option value="google/gemini-nano-banana-2.1">Nano Banana 2.1 - Paling Banyak Dipake, Lebih Murah</option>
+  <option value="openai/gpt-image-2.6-sunburst">GPT Image 2.6 Sunburst - Bagus Kalo Ada Teks</option>
+</select>
+<label class="label">MODEL VIDEO - PAKE SALDO OPENROUTER LU</label>
+<select id="videoModel">
+  <option value="google/veo-3.1-lite">Veo 3.1 Lite - PALING MURAH ~Rp 2.500 / video</option>
+  <option value="minimax/hailuo-2.3">Hailuo 2.3 - ~Rp 8.000 / video</option>
+  <option value="kwaivgi/kling-v3.0-standard">Kling v3.0 Standard - Paling Natural</option>
+  <option value="alibaba/wan-3.0">Wan 3.0</option>
+</select>
+<div style="display:flex;gap:8px">
+<select id="videoRatio"><option value="9:16">Ratio 9:16 TikTok</option><option value="16:9">Ratio 16:9</option></select>
+<select id="videoSecs"><option value="5">5 detik</option><option value="6">6 detik</option><option value="8">8 detik</option></select>
+</div>
+<input id="tema" type="text" placeholder="Tema, contoh: bertemu mantan">
 <button onclick="generate()">✨ BIKIN IDE BARU</button>
 <div id="status" class="small"></div>
 <div id="result"></div>
+
+<div id="imageSection" class="box box-gambar" style="display:none">
+<div class="box-title">🎨 BIKIN 5 GAMBAR LANGSUNG DI SINI - Nano Banana 3</div>
+<div class="small" style="text-align:left;color:#ccc">Prompt udah keisi otomatis. Pencet Bikin Gambar, gambar langsung jadi di sini. Gak perlu ke Gemini lagi.</div>
+<div id="imageList"></div>
+<button class="secondary" onclick="generateAllImages()" style="background:#a78bfa;color:#000">🚀 BIKIN SEMUA 5 GAMBAR SEKALIGUS</button>
+</div>
+
+<div id="videoSection" class="box box-video" style="display:none">
+<div class="box-title">🎬 BIKIN 5 VIDEO LANGSUNG DI SINI</div>
+<div class="small" style="text-align:left;color:#ccc">Prompt udah keisi otomatis. Gambar harus LINK URL. Caranya: Download gambar di atas -> Upload ke catbox.moe -> Copy link -> Tempel di sini. Gambar 1 = Prompt 1, jangan ketuker!</div>
+<div id="videoList"></div>
+<button class="secondary" onclick="generateAllVideos()" style="background:#22c55e;color:#000">🚀 GENERATE SEMUA 5 VIDEO SEKALIGUS</button>
+</div>
+
 <script>
 document.getElementById('apiKey').value = localStorage.getItem('fakta_key') || '';
 let lastData = {judul:'', skrip:'', scene:'', tiktok:'', gambarLines:[], klingLines:[], capcutLines:[]};
-function copyText(txt, label){
-  navigator.clipboard.writeText(txt||'').then(()=>alert('Ke-copy: '+label));
-}
-function renderPerScene(containerId, lines, prefix){
+function copyText(txt, label){ navigator.clipboard.writeText(txt||'').then(()=>alert('Ke-copy: '+label)); }
+function renderPerScene(lines, prefix){
   let html = '';
   lines.forEach((line, i)=>{
     if(!line.trim()) return;
@@ -63,21 +100,19 @@ async function generate(){
   localStorage.setItem('fakta_key', key);
   document.getElementById('status').innerText = 'AI lagi mikir... tunggu 15 detik...';
   document.getElementById('result').innerHTML = '';
+  document.getElementById('imageSection').style.display='none';
+  document.getElementById('videoSection').style.display='none';
   try{
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method:'POST',
       headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},
-      body: JSON.stringify({
-        model: model,
-        temperature: 0.7,
+      body: JSON.stringify({ model: model, temperature: 0.7,
         messages:[{role:'user', content:`Kamu adalah penulis untuk akun TikTok FAKTA ANEH. Ikuti DEFINISI KUNCI ini, jangan ngarang sendiri.
 DEFINISI KUNCI FAKTA ANEH (WAJIB DIIKUTI):
 FAKTA ANEH = Informasi atau kejadian nyata yang telah terbukti kebenarannya, tetapi terasa ganjil, tidak terduga, atau di luar kebiasaan umum / di luar nalar. Sering disebut FUN FACT.
-- FAKTA = Yang nyata terjadi, terbukti benar. Bukan karangan, bukan opini, bukan hoax. Bisa dicek lewat data, sains, sejarah, atau pengalaman nyata yang banyak orang alami.
-- ANEH = Terasa ganjil, tidak terduga, di luar kebiasaan umum / di luar nalar. Bisa dalam bentuk situasi, keadaan, kelakuan, perkataan, atau bentuk apapun.
+- FAKTA = Yang nyata terjadi, terbukti benar. Bukan karangan, bukan opini, bukan hoax.
+- ANEH = Terasa ganjil, tidak terduga, di luar kebiasaan umum / di luar nalar.
 - Polanya: "Ini nyata terjadi, tapi kok bisa? Di luar nalar!"
-CONTOH BENER: Tema bertemu mantan - Fakta nyata: Orang udah putus lama, pas ketemu mantan di tempat tak terduga, langsung pura-pura main HP padahal HP nya mati. Aneh: Kok bisa? Padahal tiap hari main HP lancar, kok ketemu 1 orang aja jadi pura-pura sibuk? Di luar nalar.
-CONTOH SALAH (JANGAN BIKIN): "Kamu suka sama dia, jangan panik dulu" -> cerita galau/opini. "Otakmu mengeluarkan dopamin" -> teori doang. "Kamu harus move on" -> nasihat.
 TUGAS: Bikinin 1 ide FAKTA ANEH tentang ${tema}, 30 detik, 5 scene, bahasa Indonesia gaul, kalimat pendek. Karakter: manusia kartun.
 Output format persis gini, pake pemisah ### :
 ###JUDUL###\nFAKTA ANEH: [Fakta nya]\n###SKRIP###\nSkrip 30 detik, mulai "FAKTA ANEH:" sebut fakta nyata + anehnya + pertanyaan komen.\n###SCENE###\nSCENE 1... sampe SCENE 5, tiap scene ada TEKS LAYAR + DESKRIPSI GAMBAR manusia kartun.\n###GAMBAR###\n5 baris, 1 baris = 1 prompt gambar, bahasa Inggris, format: "2D cartoon human character, full body, expressive, dark navy blue background #0B1E3A, simple cartoon style, no text, vertical" + deskripsi scene. JANGAN pake nomor, JANGAN pake kata Scene. 1 baris 1 prompt.\n###KLING###\n5 baris, 1 baris = 1 prompt kling, bahasa Inggris, gerakan simpel. JANGAN pake nomor, JANGAN pake kata Scene. 1 baris 1 prompt.\n###CAPCUT###\n5 baris, 1 baris = 1 teks layar per scene, bahasa Indonesia. JANGAN pake nomor, JANGAN pake kata Scene. 1 baris 1 teks. Baris ke-6: Urutan video: Scene 1 + Scene 2 + Scene 3 + Scene 4 + Scene 5\n###TIKTOK###\nCAPTION: mulai "FAKTA ANEH:" + fakta + pertanyaan komen. HASHTAG: #faktaaneh #faktaunik #funfact #fyp\nJangan bikin cerita galau, nasihat, teori dopamin doang.`}]
@@ -86,11 +121,7 @@ Output format persis gini, pake pemisah ### :
     const data = await res.json();
     if(data.error){ document.getElementById('status').innerText = 'Error: '+data.error.message; return; }
     const text = data.choices[0].message.content;
-    function getPart(name){
-      const parts = text.split('###'+name+'###');
-      if(parts.length < 2) return '';
-      return parts[1].split('###')[0].trim();
-    }
+    function getPart(name){ const parts = text.split('###'+name+'###'); if(parts.length < 2) return ''; return parts[1].split('###')[0].trim(); }
     lastData.judul = getPart('JUDUL');
     lastData.skrip = getPart('SKRIP');
     lastData.scene = getPart('SCENE');
@@ -98,20 +129,83 @@ Output format persis gini, pake pemisah ### :
     lastData.gambarLines = getPart('GAMBAR').split('\n').filter(l=>l.trim());
     lastData.klingLines = getPart('KLING').split('\n').filter(l=>l.trim());
     lastData.capcutLines = getPart('CAPCUT').split('\n').filter(l=>l.trim());
-    document.getElementById('status').innerText = 'Jadi! Baca dulu kotak atas, baru copy per Scene di bawah.';
+    document.getElementById('status').innerText = 'Jadi! Scroll ke bawah, ada Bikin Gambar + Bikin Video.';
     document.getElementById('result').innerHTML = `
       <div class="card">
-        <div class="label">JUDUL - BUAT JUDUL VIDEO (DIBACA)</div><div class="value">${lastData.judul}</div><button class="copy mini" onclick="copyText('${lastData.judul.replace(/'/g,"\\'")}', 'JUDUL')">📋 COPY JUDUL</button>
-        <div class="label" style="margin-top:12px">SKRIP 30 DETIK - BUAT VOICEOVER (DIBACA)</div><div class="value">${lastData.skrip}</div><button class="copy mini" onclick="copyText('${lastData.skrip.replace(/'/g,"\\'")}', 'SKRIP')">📋 COPY SKRIP VOICEOVER</button>
-        <div class="label" style="margin-top:12px">SCENE - BUAT LIAT ALUR (DIBACA)</div><div class="value">${lastData.scene}</div>
+        <div class="label">JUDUL</div><div class="value">${lastData.judul}</div><button class="copy mini" onclick="copyText('${lastData.judul.replace(/'/g,"\\'")}', 'JUDUL')">📋 COPY JUDUL</button>
+        <div class="label" style="margin-top:12px">SKRIP 30 DETIK - BUAT VOICEOVER</div><div class="value">${lastData.skrip}</div><button class="copy mini" onclick="copyText('${lastData.skrip.replace(/'/g,"\\'")}', 'SKRIP')">📋 COPY SKRIP VOICEOVER</button>
+        <div class="label" style="margin-top:12px">SCENE - LIAT ALUR</div><div class="value">${lastData.scene}</div>
       </div>
-      <div class="box box-gambar"><div class="box-title">🎨 1. INI BUAT DI AI GAMBAR</div><div class="small" style="text-align:left;color:#ccc">Cara pakai: COPY SCENE 1 -> Paste ke Gemini/Copilot -> Save Gambar 1. Ulangi sampe Scene 5.</div>${renderPerScene('g', lastData.gambarLines, 'GAMBAR')}</div>
-      <div class="box box-kling"><div class="box-title">🎬 2. INI BUAT DI KLING AI</div><div class="small" style="text-align:left;color:#ccc">Cara pakai: COPY SCENE 1 -> Buka Kling -> Upload Gambar 1 -> Paste -> Download Video 1. Ulangi sampe Scene 5.</div>${renderPerScene('k', lastData.klingLines, 'KLING')}</div>
-      <div class="box box-capcut"><div class="box-title">✂️ 3. INI BUAT DI CAPCUT</div><div class="small" style="text-align:left;color:#ccc">Cara pakai: COPY SCENE 1 -> Ketik di Video 1 di CapCut. Ulangi sampe Scene 5. Urutan: Scene 1 + 2 + 3 + 4 + 5</div>${renderPerScene('c', lastData.capcutLines, 'CAPCUT')}</div>
-      <div class="box box-tiktok"><div class="box-title">📱 4. INI BUAT DI TIKTOK</div><div class="small" style="text-align:left;color:#ccc">Ini satu-satunya yang copy semua, karena Caption cuma 1x paste.</div><div class="value">${lastData.tiktok}</div><button class="copy mini" onclick="copyText('${lastData.tiktok.replace(/'/g,"\\'")}', 'TIKTOK')">📋 COPY BUAT TIKTOK</button></div>
-      <button class="secondary" onclick="generate()">🔄 BIKIN LAGI</button>
+      <div class="box box-gambar"><div class="box-title">🎨 1. PROMPT GAMBAR (Cadangan, kalo mau ke Gemini)</div>${renderPerScene(lastData.gambarLines, 'GAMBAR')}</div>
+      <div class="box box-kling"><div class="box-title">🎬 2. PROMPT VIDEO (Cadangan, kalo mau ke Kling)</div>${renderPerScene(lastData.klingLines, 'KLING')}</div>
+      <div class="box box-capcut"><div class="box-title">✂️ 3. BUAT DI CAPCUT</div><div class="small" style="text-align:left;color:#ccc">COPY per Scene, ketik di Video 1-5 di CapCut. Urutan: Scene 1 + 2 + 3 + 4 + 5</div>${renderPerScene(lastData.capcutLines, 'CAPCUT')}</div>
+      <div class="box box-tiktok"><div class="box-title">📱 4. BUAT DI TIKTOK</div><div class="value">${lastData.tiktok}</div><button class="copy mini" onclick="copyText('${lastData.tiktok.replace(/'/g,"\\'")}', 'TIKTOK')">📋 COPY BUAT TIKTOK</button></div>
     `;
+    buildImageSection();
+    buildVideoSection();
   }catch(e){ document.getElementById('status').innerText = 'Gagal: '+e.message; }
+}
+function buildImageSection(){
+  const sec=document.getElementById('imageSection'); sec.style.display='block';
+  let html='';
+  for(let i=0;i<5;i++){
+    const p=(lastData.gambarLines[i]||'').replace(/"/g,'&quot;');
+    html+=`<div class="scene-item"><b>GAMBAR SCENE ${i+1}</b><textarea id="iprompt${i}">${p}</textarea><button class="copy mini" style="background:#a78bfa;color:#000" onclick="generateOneImage(${i})">🎨 Bikin Gambar ${i+1}</button><div class="small" id="ist${i}" style="color:#ddd"></div><img id="iimg${i}" class="prev"><a id="idl${i}" class="dl" download="fakta-aneh-gambar-${i+1}.png">⬇️ Download Gambar ${i+1}</a><div class="small" style="text-align:left">Abis download, upload ke catbox.moe, copy link nya, tempel ke VIDEO Scene ${i+1} di bawah.</div></div>`;
+  }
+  document.getElementById('imageList').innerHTML=html;
+}
+async function generateAllImages(){ for(let i=0;i<5;i++){ await generateOneImage(i); } }
+async function generateOneImage(i){
+  const key=document.getElementById('apiKey').value.trim();
+  const prompt=document.getElementById('iprompt'+i).value.trim();
+  const st=document.getElementById('ist'+i);
+  if(!prompt){ st.innerText='❌ Prompt kosong'; return; }
+  st.innerText='⏳ Nano Banana 3 lagi gambar... 10-20 detik...';
+  try{
+    const res=await fetch('https://openrouter.ai/api/v1/images',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},body:JSON.stringify({model:document.getElementById('imageModel').value, prompt:prompt + ', vertical 9:16, 2D cartoon, dark navy blue background #0B1E3A, consistent character, no text', size:'1024x1536', n:1})});
+    const data=await res.json();
+    const b64=data.data?.[0]?.b64_json || data.data?.[0]?.url || data.data?.[0]?.image_url;
+    if(!b64){ st.innerText='❌ Gagal: '+JSON.stringify(data).slice(0,250); return; }
+    const src=b64.startsWith('http')||b64.startsWith('data:')?b64:'data:image/png;base64,'+b64;
+    const im=document.getElementById('iimg'+i); im.src=src; im.style.display='block';
+    const dl=document.getElementById('idl'+i); dl.href=src; dl.style.display='block';
+    st.innerText='✅ Gambar '+(i+1)+' JADI! Download, upload ke catbox, tempel link ke Video.';
+  }catch(e){ st.innerText='❌ Error: '+e.message; }
+}
+function buildVideoSection(){
+  const sec=document.getElementById('videoSection'); sec.style.display='block';
+  let html='';
+  for(let i=0;i<5;i++){
+    const p=(lastData.klingLines[i]||'').replace(/"/g,'&quot;');
+    const gp=(lastData.gambarLines[i]||'');
+    html+=`<div class="scene-item"><b>VIDEO SCENE ${i+1}</b><div class="small" style="text-align:left">Gambar ${i+1} harus: ${gp.slice(0,120)}...</div><input type="file" accept="image/*" id="vfile${i}" style="margin-top:8px"><img id="vprev${i}" class="prev"><input id="vimg${i}" placeholder="Tempel LINK Gambar ${i+1} dari catbox.moe: https://..."><label class="label" style="margin-top:8px">PROMPT VIDEO SCENE ${i+1} - Udah keisi otomatis, jangan ketuker!</label><textarea id="vprompt${i}">${p}</textarea><button class="copy mini" style="background:#22c55e;color:#000" onclick="generateOneVideo(${i})">▶️ Generate Video ${i+1}</button><div class="vstatus" id="vst${i}"></div><video id="vvid${i}" controls playsinline></video><a id="vdl${i}" class="dl" download="fakta-aneh-scene-${i+1}.mp4">⬇️ Download Video ${i+1}</a></div>`;
+  }
+  document.getElementById('videoList').innerHTML=html;
+  for(let i=0;i<5;i++){ document.getElementById('vfile'+i).addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const im=document.getElementById('vprev'+i); im.src=URL.createObjectURL(f); im.style.display='block'; document.getElementById('vst'+i).textContent='Preview ok. Tetep harus tempel LINK URL nya di atas.'; }); }
+  sec.scrollIntoView({behavior:'smooth'});
+}
+async function generateAllVideos(){ for(let i=0;i<5;i++){ await generateOneVideo(i); } }
+async function generateOneVideo(i){
+  const key=document.getElementById('apiKey').value.trim();
+  const model=document.getElementById('videoModel').value;
+  const ratio=document.getElementById('videoRatio').value;
+  const secs=document.getElementById('videoSecs').value;
+  const img=document.getElementById('vimg'+i).value.trim();
+  const prompt=document.getElementById('vprompt'+i).value.trim();
+  const st=document.getElementById('vst'+i);
+  if(!key){ st.textContent='❌ Isi API Key dulu!'; return; }
+  if(!img.startsWith('http')){ st.textContent='❌ Gambar '+(i+1)+' harus LINK URL https://... Upload dulu ke catbox.moe'; return; }
+  if(!prompt){ st.textContent='❌ Prompt kosong!'; return; }
+  st.textContent='⏳ Mengirim ke OpenRouter... Model: '+model;
+  try{
+    const res=await fetch('https://openrouter.ai/api/v1/videos',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':'https://fakta-aneh.vercel.app','X-Title':'Fakta.Aneh Generator'},body:JSON.stringify({model:model, prompt:prompt, image:img, size: ratio==='9:16'?'720x1280':'1280x720', seconds: parseInt(secs), aspect_ratio: ratio})});
+    const data=await res.json();
+    if(!res.ok){ st.textContent='❌ Gagal: '+(data.error?.message||JSON.stringify(data).slice(0,200)); return; }
+    const jobId=data.id||data.data?.id;
+    if(!jobId){ st.textContent='✅ Terkirim, cek OpenRouter Activity.'; return; }
+    st.textContent='⏳ Job '+jobId+' lagi diproses... tunggu 30-90 detik.';
+    for(let k=0;k<30;k++){ await new Promise(r=>setTimeout(r,10000)); const pr=await fetch('https://openrouter.ai/api/v1/videos/'+jobId,{headers:{'Authorization':'Bearer '+key}}); const pj=await pr.json(); const status=pj.status||pj.data?.status; const vUrl=pj.data?.video_url||pj.video_url||pj.data?.output?.[0]||pj.output?.[0]; st.textContent='⏳ Status: '+status+' ('+(k+1)+'/30)'; if(status==='completed'||status==='succeeded'||vUrl){ const v=document.getElementById('vvid'+i); v.src=vUrl; v.style.display='block'; const dl=document.getElementById('vdl'+i); dl.href=vUrl; dl.style.display='block'; st.textContent='✅ Video '+(i+1)+' JADI! Tinggal Download.'; break; } if(status==='failed'||status==='error'){ st.textContent='❌ Gagal di server: '+JSON.stringify(pj).slice(0,200); break; } }
+  }catch(e){ st.textContent='❌ Error: '+e.message+' - Kalo kena CORS, buka lewat Vercel / Netlify, jangan file://'; }
 }
 </script>
 </body>
