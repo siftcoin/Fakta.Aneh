@@ -206,32 +206,36 @@ async function generateOneVideo(i){
       const pr=await fetch('https://openrouter.ai/api/v1/videos/'+jobId,{headers:{'Authorization':'Bearer '+key}});
       const pj=await pr.json();
       const d = pj.data || pj;
-      const status = d.status || pj.status;
-      let vUrl = d.video_url || d.output_url || d.url || d.video?.url || d.result?.url || null;
-      if(!vUrl && Array.isArray(d.output)){
-        const o = d.output[0];
-        vUrl = typeof o === 'string' ? o : (o?.url || o?.video_url || o?.src || null);
-      }
-      if(!vUrl && Array.isArray(d.choices)){
-        vUrl = d.choices[0]?.message?.content || null;
-      }
+      const status = (d.status || pj.status || '').toLowerCase();
       st.textContent='⏳ Status: '+status+' ('+(k+1)+'/30)';
       if(status==='failed'||status==='error'){ st.textContent='❌ Gagal di server: '+JSON.stringify(pj).slice(0,300); break; }
-      if((status==='completed'||status==='succeeded'||status==='complete') && vUrl){
-        st.textContent='⏳ Video jadi, lagi download ke HP lu... jangan tutup web!';
+      if(status==='completed'||status==='succeeded'||status==='complete'){
+        st.textContent='⏳ Status completed! Lagi ngambil video dari OpenRouter... jangan tutup web!';
         try{
-          const vr = await fetch(vUrl, {headers:{'Authorization':'Bearer '+key}});
-          if(!vr.ok) throw new Error('Fetch video gagal: '+vr.status);
-          const blob = await vr.blob();
-          if(blob.size < 10000){ st.textContent='❌ Video masih kosong ('+blob.size+' byte). Coba Generate lagi.'; break; }
+          let blob = null;
+          const cr = await fetch('https://openrouter.ai/api/v1/videos/'+jobId+'/content',{headers:{'Authorization':'Bearer '+key}});
+          if(cr.ok){ blob = await cr.blob(); }
+          if(!blob || blob.size < 10000){
+            let vUrl = d.video_url || d.output_url || d.url || d.video?.url || d.result?.url || null;
+            if(!vUrl && Array.isArray(d.output)){
+              const o = d.output[0];
+              vUrl = typeof o === 'string' ? o : (o?.url || o?.video_url || o?.src || null);
+            }
+            if(vUrl){
+              const vr = await fetch(vUrl, {headers:{'Authorization':'Bearer '+key}});
+              if(vr.ok) blob = await vr.blob();
+            }
+          }
+          if(!blob || blob.size < 10000){
+            st.textContent='❌ Video kosong ('+(blob?blob.size:0)+' byte). Response: '+JSON.stringify(pj).slice(0,300);
+            break;
+          }
           const blobUrl = URL.createObjectURL(blob);
           const v=document.getElementById('vvid'+i); v.src=blobUrl; v.style.display='block'; v.load();
           const dl=document.getElementById('vdl'+i); dl.href=blobUrl; dl.download='fakta-aneh-scene-'+(i+1)+'.mp4'; dl.style.display='block';
           st.textContent='✅ Video '+(i+1)+' JADI! Ukuran: '+(blob.size/1024/1024).toFixed(1)+' MB. Tinggal pencet Download.';
         }catch(e){
-          const v=document.getElementById('vvid'+i); v.src=vUrl; v.style.display='block';
-          const dl=document.getElementById('vdl'+i); dl.href=vUrl; dl.style.display='block';
-          st.textContent='✅ Video '+(i+1)+' JADI! Kalo download gagal, tekan lama video -> Simpan Video. Error blob: '+e.message;
+          st.textContent='❌ Gagal ambil video: '+e.message+' | Response: '+JSON.stringify(pj).slice(0,200);
         }
         break;
       }
