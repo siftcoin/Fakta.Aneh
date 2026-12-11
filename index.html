@@ -64,21 +64,18 @@ a.dl{display:none;text-align:center;background:#fff;color:#000;padding:10px;bord
 <button onclick="generate()">✨ BIKIN IDE BARU</button>
 <div id="status" class="small"></div>
 <div id="result"></div>
-
 <div id="imageSection" class="box box-gambar" style="display:none">
 <div class="box-title">🎨 BIKIN 5 GAMBAR LANGSUNG DI SINI - Nano Banana 3</div>
 <div class="small" style="text-align:left;color:#ccc">Prompt udah keisi otomatis. Pencet Bikin Gambar, gambar langsung jadi di sini. Gak perlu ke Gemini lagi.</div>
 <div id="imageList"></div>
 <button class="secondary" onclick="generateAllImages()" style="background:#a78bfa;color:#000">🚀 BIKIN SEMUA 5 GAMBAR SEKALIGUS</button>
 </div>
-
 <div id="videoSection" class="box box-video" style="display:none">
 <div class="box-title">🎬 BIKIN 5 VIDEO LANGSUNG DI SINI</div>
 <div class="small" style="text-align:left;color:#ccc">Prompt udah keisi otomatis. Gambar harus LINK URL. Caranya: Download gambar di atas -> Upload ke catbox.moe -> Copy link -> Tempel di sini. Gambar 1 = Prompt 1, jangan ketuker!</div>
 <div id="videoList"></div>
 <button class="secondary" onclick="generateAllVideos()" style="background:#22c55e;color:#000">🚀 GENERATE SEMUA 5 VIDEO SEKALIGUS</button>
 </div>
-
 <script>
 document.getElementById('apiKey').value = localStorage.getItem('fakta_key') || '';
 let lastData = {judul:'', skrip:'', scene:'', tiktok:'', gambarLines:[], klingLines:[], capcutLines:[]};
@@ -204,8 +201,42 @@ async function generateOneVideo(i){
     const jobId=data.id||data.data?.id;
     if(!jobId){ st.textContent='✅ Terkirim, cek OpenRouter Activity.'; return; }
     st.textContent='⏳ Job '+jobId+' lagi diproses... tunggu 30-90 detik.';
-    for(let k=0;k<30;k++){ await new Promise(r=>setTimeout(r,10000)); const pr=await fetch('https://openrouter.ai/api/v1/videos/'+jobId,{headers:{'Authorization':'Bearer '+key}}); const pj=await pr.json(); const status=pj.status||pj.data?.status; const vUrl=pj.data?.video_url||pj.video_url||pj.data?.output?.[0]||pj.output?.[0]; st.textContent='⏳ Status: '+status+' ('+(k+1)+'/30)'; if(status==='completed'||status==='succeeded'||vUrl){ const v=document.getElementById('vvid'+i); v.src=vUrl; v.style.display='block'; const dl=document.getElementById('vdl'+i); dl.href=vUrl; dl.style.display='block'; st.textContent='✅ Video '+(i+1)+' JADI! Tinggal Download.'; break; } if(status==='failed'||status==='error'){ st.textContent='❌ Gagal di server: '+JSON.stringify(pj).slice(0,200); break; } }
-  }catch(e){ st.textContent='❌ Error: '+e.message+' - Kalo kena CORS, buka lewat Vercel / Netlify, jangan file://'; }
+    for(let k=0;k<30;k++){
+      await new Promise(r=>setTimeout(r,10000));
+      const pr=await fetch('https://openrouter.ai/api/v1/videos/'+jobId,{headers:{'Authorization':'Bearer '+key}});
+      const pj=await pr.json();
+      const d = pj.data || pj;
+      const status = d.status || pj.status;
+      let vUrl = d.video_url || d.output_url || d.url || d.video?.url || d.result?.url || null;
+      if(!vUrl && Array.isArray(d.output)){
+        const o = d.output[0];
+        vUrl = typeof o === 'string' ? o : (o?.url || o?.video_url || o?.src || null);
+      }
+      if(!vUrl && Array.isArray(d.choices)){
+        vUrl = d.choices[0]?.message?.content || null;
+      }
+      st.textContent='⏳ Status: '+status+' ('+(k+1)+'/30)';
+      if(status==='failed'||status==='error'){ st.textContent='❌ Gagal di server: '+JSON.stringify(pj).slice(0,300); break; }
+      if((status==='completed'||status==='succeeded'||status==='complete') && vUrl){
+        st.textContent='⏳ Video jadi, lagi download ke HP lu... jangan tutup web!';
+        try{
+          const vr = await fetch(vUrl, {headers:{'Authorization':'Bearer '+key}});
+          if(!vr.ok) throw new Error('Fetch video gagal: '+vr.status);
+          const blob = await vr.blob();
+          if(blob.size < 10000){ st.textContent='❌ Video masih kosong ('+blob.size+' byte). Coba Generate lagi.'; break; }
+          const blobUrl = URL.createObjectURL(blob);
+          const v=document.getElementById('vvid'+i); v.src=blobUrl; v.style.display='block'; v.load();
+          const dl=document.getElementById('vdl'+i); dl.href=blobUrl; dl.download='fakta-aneh-scene-'+(i+1)+'.mp4'; dl.style.display='block';
+          st.textContent='✅ Video '+(i+1)+' JADI! Ukuran: '+(blob.size/1024/1024).toFixed(1)+' MB. Tinggal pencet Download.';
+        }catch(e){
+          const v=document.getElementById('vvid'+i); v.src=vUrl; v.style.display='block';
+          const dl=document.getElementById('vdl'+i); dl.href=vUrl; dl.style.display='block';
+          st.textContent='✅ Video '+(i+1)+' JADI! Kalo download gagal, tekan lama video -> Simpan Video. Error blob: '+e.message;
+        }
+        break;
+      }
+    }
+  }catch(e){ st.textContent='❌ Error: '+e.message; }
 }
 </script>
 </body>
